@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pick &amp; Flip｜台灣 × 韓國 高中線上交流</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;800&family=Noto+Sans+KR:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5ef;
+  --card:#ffffff;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --line:#e5e0d5;
+  --tw:#0f766e;
+  --tw-bg:#ccfbf1;
+  --tw-soft:#f0fdfa;
+  --kr:#4f46e5;
+  --kr-bg:#e0e7ff;
+  --kr-soft:#eef2ff;
+  --accent:#ea580c;
+  --accent-bg:#ffedd5;
+  --ok:#15803d;
+  --ok-bg:#dcfce7;
+  --warn:#b91c1c;
+  --warn-bg:#fee2e2;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 "Nunito","Noto Sans TC","Noto Sans KR",system-ui,sans-serif;min-height:100dvh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;transition:transform .08s,background .15s,border-color .15s,box-shadow .15s}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed}
+h1,h2,h3,p{margin:0}
+
+/* ===== 共用版型：一頁一焦點 ===== */
+.shell{min-height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(248,245,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:800;background:#fff;border:1.5px solid var(--line);color:var(--ink);white-space:nowrap}
+.pill.room{background:#1e293b;color:#fff;border-color:#1e293b}
+.pill.prog{background:#fff7ed;border-color:#fdba74;color:#9a3412}
+.pill.help-btn{background:#fef3c7;border-color:#f59e0b;color:#92400e;margin-left:auto}
+.pill.help-btn.lit{background:#f59e0b;color:#fff}
+.pill.lang-btn{background:#fff;color:#334155}
+.pill.home-mini{padding:5px 9px}
+.sp{flex:1}
+
+.stage{flex:1;padding:12px 14px 18px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(30,41,59,.05)}
+
+/* ===== 底部唯一主要動作列 ===== */
+.dock{position:sticky;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1.5px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.big-go{width:100%;padding:15px 18px;border:0;border-radius:16px;font-size:18px;font-weight:800;background:#1e293b;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(30,41,59,.18)}
+.big-go.ready{background:#15803d;box-shadow:0 4px 14px rgba(21,128,61,.25)}
+.big-go.twist{background:linear-gradient(135deg,#ea580c,#d97706);box-shadow:0 4px 16px rgba(234,88,12,.3)}
+.big-go.next{background:#1e293b}
+.big-go.waiting{background:#e2e8f0;color:#475569;box-shadow:none}
+.dock-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.link-btn{border:0;background:transparent;padding:4px 8px;color:var(--muted);text-decoration:underline;font-size:13px;font-weight:700}
+.link-btn:hover{color:var(--ink)}
+
+/* ===== 語言文字樣式 ===== */
+.en-main{display:block;font-size:clamp(21px,4.5vw,27px);font-weight:800;line-height:1.25;color:var(--ink)}
+.sub-line{display:block;margin-top:5px;font-size:15px;font-weight:700;color:#475569;line-height:1.4}
+.sub-line .tag-l{font-size:11px;opacity:.6;margin-right:4px}
+.bi-en{display:block;font-weight:800;line-height:1.25}
+.bi-sub{display:block;font-size:13px;font-weight:700;opacity:.82;margin-top:2px;line-height:1.3}
+
+/* ===== 首頁 ===== */
+.home-wrap{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;max-width:680px;margin:0 auto;padding:24px 18px;gap:18px;text-align:center}
+.brand-badge{display:inline-flex;align-items:center;gap:6px;margin:0 auto;padding:5px 14px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:800;color:#475569}
+.brand-title{font:700 clamp(42px,11vw,68px)/1 "Fredoka","Nunito",sans-serif;color:#1e293b;letter-spacing:-.02em}
+.brand-title em{font-style:normal;color:var(--accent);display:inline-block;transform:rotate(-6deg)}
+.brand-sub{font-size:16px;font-weight:700;color:#475569}
+.brand-sub small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.seg{display:inline-flex;background:#ebe6dc;border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:800;background:transparent;color:#475569}
+.seg button.on{background:#1e293b;color:#fff}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.room-tile{border:0;border-radius:18px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;box-shadow:0 3px 10px rgba(30,41,59,.06)}
+.room-tile b{font:700 32px/1 "Fredoka",sans-serif}
+.room-tile small{font-size:12px;opacity:.75}
+.room-tile:nth-child(6n+1){background:#ccfbf1;color:#115e59}
+.room-tile:nth-child(6n+2){background:#e0e7ff;color:#3730a3}
+.room-tile:nth-child(6n+3){background:#ffedd5;color:#9a3412}
+.room-tile:nth-child(6n+4){background:#fef3c7;color:#92400e}
+.room-tile:nth-child(6n+5){background:#fce7f3;color:#9d174d}
+.room-tile:nth-child(6n+6){background:#dcfce7;color:#166534}
+.room-tile:hover{filter:brightness(.97)}
+.home-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--muted);padding-top:6px}
+
+/* ===== 加入頁（選國籍＋填名字） ===== */
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.side-btn{padding:22px 12px;border-radius:18px;border:2.5px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff}
+.side-btn .flag{font-size:44px;line-height:1}
+.side-btn b{font-size:20px}
+.side-btn small{font-size:13px;color:var(--muted)}
+.side-btn.tw.sel{background:var(--tw-soft);border-color:var(--tw);color:var(--tw);box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+.side-btn.kr.sel{background:var(--kr-soft);border-color:var(--kr);color:var(--kr);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
+.name-input{width:100%;padding:14px 16px;font-size:18px;font-weight:700;border:2px solid var(--line);border-radius:14px;background:#fff;outline:none}
+.name-input:focus{border-color:#1e293b}
+
+/* ===== 大廳 ===== */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.team-box{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:110px}
+.team-box.tw{background:var(--tw-soft);border:1.5px solid #99f6e4}
+.team-box.kr{background:var(--kr-soft);border:1.5px solid #c7d2fe}
+.team-head{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800}
+.team-box.tw .team-head{color:var(--tw)}
+.team-box.kr .team-head{color:var(--kr)}
+.p-list{display:flex;flex-wrap:wrap;gap:6px}
+.p-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;font-size:14px;font-weight:800;background:#fff;border:1.5px solid rgba(0,0,0,.08)}
+.p-chip.tw{color:var(--tw);border-color:#5eead4}
+.p-chip.kr{color:var(--kr);border-color:#a5b4fc}
+.p-chip.me{box-shadow:0 0 0 2px #1e293b}
+.p-chip.off{opacity:.48}
+.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;display:inline-block}
+.dot.on{background:#22c55e}
+.kick-x{border:0;background:transparent;padding:0 2px;color:#94a3b8;font-size:13px;line-height:1}
+.kick-x:hover{color:var(--warn)}
+.how3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.how3 div{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:13px}
+.how3 span{display:block;font-size:22px;margin-bottom:2px}
+
+/* ===== 話題標籤與問題區 ===== */
+.topic-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cat-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#f1f5f9;color:#334155}
+.mode-tag{font-size:12px;font-weight:800;color:var(--accent)}
+
+/* ===== 光譜投票 (1-5) ===== */
+.scale-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 8px}
+.scale-btn{aspect-ratio:1/1.05;border-radius:16px;border:2px solid var(--line);background:#fff;font:700 26px/1 "Fredoka",sans-serif;color:#334155;display:flex;align-items:center;justify-content:center;padding:0}
+.scale-btn:hover:not(:disabled){border-color:#94a3b8;background:#f8fafc}
+.scale-btn.sel{background:#1e293b;color:#fff;border-color:#1e293b;box-shadow:0 6px 16px rgba(30,41,59,.22);transform:translateY(-2px)}
+.scale-ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;color:#475569}
+.scale-ends>div:last-child{text-align:right}
+
+/* ===== 兩難投票 (A / B) ===== */
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+.ab-btn{text-align:left;padding:16px 14px;border-radius:18px;border:2.5px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:4px;min-height:108px;justify-content:center}
+.ab-letter{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font:700 16px "Fredoka",sans-serif;background:#f1f5f9;color:#334155;margin-bottom:4px}
+.ab-btn.a.sel{background:#f0fdfa;border-color:#0f766e;color:#115e59;box-shadow:0 6px 16px rgba(15,118,110,.15)}
+.ab-btn.a.sel .ab-letter{background:#0f766e;color:#fff}
+.ab-btn.b.sel{background:#eef2ff;border-color:#4f46e5;color:#3730a3;box-shadow:0 6px 16px rgba(79,70,229,.15)}
+.ab-btn.b.sel .ab-letter{background:#4f46e5;color:#fff}
+@media(max-width:520px){.ab-grid{grid-template-columns:1fr}}
+
+/* ===== 理由氣泡 ===== */
+.reason-wrap{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.reason-title{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.r-chip{padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:#fafaf9;text-align:left;font-size:14px}
+.r-chip.sel{background:#fef3c7;border-color:#d97706;color:#92400e}
+
+/* ===== 開牌結果：光譜視覺 ===== */
+.chart5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 8px;align-items:end}
+.col5{background:#f8fafc;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.col5.has{background:#fff;border-color:#cbd5e1}
+.col5-num{font:700 18px/1 "Fredoka",sans-serif;color:#64748b;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);width:100%;text-align:center}
+.mini-tag{font-size:12px;font-weight:800;padding:3px 7px;border-radius:99px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-tag.tw{background:var(--tw-bg);color:#115e59}
+.mini-tag.kr{background:var(--kr-bg);color:#3730a3}
+.avg-bar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.avg-pill{padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800}
+.avg-pill.tw{background:var(--tw-bg);color:#115e59}
+.avg-pill.kr{background:var(--kr-bg);color:#3730a3}
+
+/* ===== 開牌結果：兩難 A/B 視覺 ===== */
+.split-bar{height:14px;border-radius:99px;overflow:hidden;display:flex;background:#e2e8f0;margin:10px 0 12px}
+.split-a{background:#0f766e;transition:width .35s}
+.split-b{background:#4f46e5;transition:width .35s}
+.ab-res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res-col{border-radius:16px;padding:12px;border:1.5px solid var(--line);background:#fafaf9;display:flex;flex-direction:column;gap:8px}
+.res-col.a{border-color:#99f6e4;background:#f0fdfa}
+.res-col.b{border-color:#c7d2fe;background:#eef2ff}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:800;font-size:14px}
+.res-person{background:#fff;border-radius:12px;padding:7px 9px;border:1px solid rgba(0,0,0,.07);font-size:13px}
+.res-person b{display:inline-flex;align-items:center;gap:4px}
+.res-person small{display:block;color:#475569;margin-top:2px;font-weight:600}
+.switch-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:99px;font-size:11px;background:#ffedd5;color:#c2410c;font-weight:800}
+@media(max-width:560px){.ab-res{grid-template-columns:1fr}}
+
+/* ===== 翻轉卡 (Plot Twist) ===== */
+.twist-box{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2.5px solid #f97316;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.twist-badge{display:inline-block;background:#ea580c;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.twist-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.twist-btn{padding:14px 10px;border-radius:14px;border:2px solid #fdba74;background:#fff;font-weight:800;text-align:center}
+.twist-btn.sel{background:#ea580c;color:#fff;border-color:#ea580c}
+.twist-btn.stay.sel{background:#1e293b;color:#fff;border-color:#1e293b}
+
+/* ===== 系統焦點與個人小抄 ===== */
+.spotlight{background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.spotlight b{font-size:15px}
+.say-box{background:#eff6ff;border:2px solid #93c5fd;border-radius:16px;padding:12px 14px;color:#1e3a8a}
+.say-label{font-size:12px;font-weight:800;opacity:.8;margin-bottom:3px}
+.say-line{font-size:19px;font-weight:800;line-height:1.3}
+
+/* ===== 反應貼圖與萬用追問列 ===== */
+.tools-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.react-btn{padding:6px 11px;border-radius:99px;font-size:14px;font-weight:800;background:#f8fafc;border:1.5px solid var(--line)}
+.react-btn:hover{background:#fef3c7;border-color:#fcd34d}
+.ask-btn{padding:7px 11px;border-radius:12px;font-size:13px;font-weight:800;background:#fff7ed;border:1.5px solid #fed7aa;color:#9a3412;text-align:left}
+.ask-btn:hover{background:#ffedd5}
+
+/* ===== 頂部即時通知條（不遮住畫面！） ===== */
+.banners{display:flex;flex-direction:column;gap:6px;padding:8px 14px 0}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:800;animation:popIn .2s ease}
+.banner.ask{background:#fff7ed;border:2px solid #fb923c;color:#9a3412}
+.banner.help{background:#fef3c7;border:2px solid #f59e0b;color:#78350f}
+.banner .bx{border:0;background:rgba(0,0,0,.07);border-radius:99px;width:28px;height:28px;padding:0;flex:none;font-size:13px}
+.react-burst{position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:45;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+.burst-pill{background:#1e293b;color:#fff;padding:7px 14px;border-radius:99px;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:floatUp 2.4s ease forwards}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.9)}15%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-16px)}}
+
+/* ===== 抽屜／彈窗（僅用於聽不懂選單 & 話題目錄） ===== */
+.sheet-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sheet{background:#fff;border-radius:22px;width:min(560px,100%);max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.sheet-b{padding:12px 16px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.help-opt{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.help-opt .em{font-size:24px}
+.help-opt.active{background:#fef3c7;border-color:#f59e0b}
+.topic-item{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.topic-item.cur{background:#eef2ff;border-color:#4f46e5}
+.topic-item.done{opacity:.6}
+.topic-num{width:28px;height:28px;border-radius:99px;background:#1e293b;color:#fff;display:grid;place-items:center;font:700 13px "Fredoka",sans-serif;flex:none}
+.topic-item.done .topic-num{background:#16a34a}
+
+/* ===== 測試房間（多視窗模擬） ===== */
+body.test-mode{height:100dvh;overflow:hidden}
+.test-wrap{height:100dvh;display:flex;flex-direction:column}
+.test-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#1e293b;color:#fff;font-size:13px}
+.test-bar button{padding:5px 10px;font-size:13px;border-radius:10px}
+.test-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:8px;padding:8px;background:#e2e8f0}
+.pane{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--bg);border:1.5px solid #cbd5e1;min-height:0}
+.pane-head{padding:6px 10px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.pane.tw .pane-head{background:var(--tw-bg);color:#115e59}
+.pane.kr .pane-head{background:var(--kr-bg);color:#3730a3}
+.pane-body{flex:1;min-height:0;overflow:auto;zoom:.76}
+.pane-body .shell{min-height:100%}
+.pane-body .sheet-ov{position:absolute}
+.pane{position:relative}
+@media(max-width:960px){.test-grid{grid-template-columns:repeat(2,1fr);overflow:auto}.pane{min-height:70vh}}
+
+/* ===== 教師總覽 ===== */
+.teach-wrap{max-width:1100px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.teach-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.rchip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:760px){.rchip-grid{grid-template-columns:repeat(3,1fr)}}
+.rchip{text-align:left;padding:10px;border-radius:14px;display:flex;flex-direction:column;gap:3px;font-size:12px}
+.rchip.sel{background:#1e293b;color:#fff;border-color:#1e293b}
+.json-box{width:100%;height:48vh;font:12px/1.5 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px}
+
+/* ===== Toast ===== */
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* =========================================================================
+   Pick & Flip｜通用台韓議題互動引擎（無師引導 · 立場光譜 + 兩難翻轉 + 萬用追問）
+   -------------------------------------------------------------------------
+   【老師之後要換主題，只要改下面 GAME_TITLE 與 TOPICS 陣列即可！】
+   - 不需要事前收集學生答案
+   - 每題只需 5–8 行資料，自動產生同步開牌、反差焦點、個人小抄、翻轉跳槽
+   ========================================================================= */
+
+const GAME_TITLE = 'Pick & Flip';
+const GAME_SUBTITLE = '台灣 × 韓國 高中線上交流 · Taiwan × Korea';
+const VERSION = 1;
+
+/* ===== Firebase 設定 =====
+   預設共用現有 Firebase 專案，資料隔離在 youmewhy/pickandflip 路徑下，不會干擾舊遊戲。
+   設為 null 可切換成「純本機單機模式」（同一瀏覽器分頁之間同步）。 */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD5ThQCD1oypNzSOkhSa_yLYjPnrQuaWw4",
+  authDomain: "youmewhy-5e1f1.firebaseapp.com",
+  databaseURL: "https://youmewhy-5e1f1-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "youmewhy-5e1f1",
+  storageBucket: "youmewhy-5e1f1.firebasestorage.app",
+  messagingSenderId: "205745357966",
+  appId: "1:205745357966:web:2a8540bf8aa7c3c0df75df"
+};
+const BASE = 'youmewhy/pickandflip';
+const TEACHER_PW_HASH = 'c9658fcd6f3f7116860f0b3f0dff0015333b8a28607eb6361ee34689e3be3c45'; // 與原遊戲相同的教師密碼
+
+/* ===== 題目 JSON（12 題 · 專為 1 小時台韓高中生設計） =====
+   type: "scale"（1–5 光譜）或 "dilemma"（A/B 兩難 + twist 翻轉卡）
+   reasons: 每項為 [英文(接在 because 後面), 繁中, 韓文] */
+const TOPICS = [
+  /* --- 🧊 第一段：暖身 · 非常台韓生活怪癖 --- */
+  {
+    id: "slippers",
+    type: "scale",
+    act: "🧊 暖身 · 日常", actKo: "🧊 워밍업 · 일상", actEn: "🧊 Warm-up",
+    en: "Can you go to a convenience store in slippers?",
+    zh: "你可以穿拖鞋去家裡附近的超商嗎？",
+    ko: "집 앞 편의점에 슬리퍼 신고 갈 수 있어요?",
+    left:  { en: "Totally fine", zh: "完全可以", ko: "완전 가능" },
+    right: { en: "No way!", zh: "絕對不行", ko: "절대 안 돼요" },
+    reasons: [
+      ["it's super close", "就在附近沒差", "바로 앞이니까요"],
+      ["I'm too lazy to change", "懶得換鞋子", "갈아신기 귀찮아요"],
+      ["it's normal here", "我們這邊很正常", "여기선 보통이에요"],
+      ["I might see a classmate", "怕遇到認識的人", "아는 사람 만날까 봐요"],
+      ["I care about my look", "會在意別人眼光", "남 시선이 신경 쓰여요"]
+    ]
+  },
+  {
+    id: "iced-winter",
+    type: "dilemma",
+    act: "🧊 暖身 · 飲食", actKo: "🧊 워밍업 · 음료", actEn: "🧊 Drinks",
+    en: "It's 10°C in winter. What drink do you order?",
+    zh: "冬天 10 度超冷，你點飲料會選哪個？",
+    ko: "겨울에 10도로 추운 날, 어떤 음료를 시켜요?",
+    a: { en: "Iced drink! (Iced coffee / Boba)", zh: "冰的！（冰美式／冰手搖）", ko: "아이스! (아아 / 버블티)" },
+    b: { en: "Hot drink!", zh: "熱的！", ko: "따뜻한 음료!" },
+    twist: {
+      en: "It's raining or snowing, and you have to walk 15 minutes!",
+      zh: "外面在下雨或下雪，而且你要走 15 分鐘！",
+      ko: "밖에서 비나 눈이 오고, 15분 걸어가야 한다면?"
+    },
+    reasons: [
+      ["iced drinks taste better", "冰的比較好喝", "아이스가 더 맛있어요"],
+      ["I drink iced all year", "我一年四季都喝冰的", "1년 내내 아이스만 마셔요"],
+      ["my hands get too cold", "拿冰的手會太凍", "손이 너무 시려워요"],
+      ["hot drinks warm me up", "喝熱的才暖和", "따뜻해야 몸이 녹아요"]
+    ]
+  },
+  {
+    id: "mbti",
+    type: "scale",
+    act: "🧊 暖身 · 交友", actKo: "🧊 워밍업 · 친구", actEn: "🧊 Friends",
+    en: "When you meet a new friend, do you ask their MBTI?",
+    zh: "認識新朋友時，你多容易馬上問對方的 MBTI？",
+    ko: "새 친구를 만나면 MBTI를 바로 물어보는 편이에요?",
+    left:  { en: "Almost never", zh: "幾乎不問", ko: "거의 안 물어봐요" },
+    right: { en: "First question!", zh: "第一句就問！", ko: "첫 질문으로 물어봐요!" },
+    reasons: [
+      ["it's an easy topic", "很好拿來開話題", "대화 시작하기 좋아요"],
+      ["it helps me know them", "可以快速了解個性", "성격을 빨리 알 수 있어요"],
+      ["everyone asks it here", "大家見面都在問", "다들 물어보니까요"],
+      ["I don't really believe it", "我其實不太相信", "사실 잘 안 믿어요"],
+      ["I forget my own MBTI", "我常忘記自己是什麼", "내 MBTI도 헷갈려요"]
+    ]
+  },
+  {
+    id: "after-exam",
+    type: "dilemma",
+    act: "🧊 暖身 · 放學", actKo: "🧊 워밍업 · 방과 후", actEn: "🧊 After Exam",
+    en: "Exams just ended! Where do you go with friends first?",
+    zh: "剛考完段考！放學第一個衝去哪裡？",
+    ko: "시험이 막 끝났어요! 친구들과 제일 먼저 어디로 가요?",
+    a: { en: "Eat first (Night market / Tteokbokki)", zh: "先吃爆！（夜市／辣炒年糕／飲料）", ko: "일단 먹으러! (떡볶이 / 마라탕)" },
+    b: { en: "Play first (Karaoke / PC bang / Photo)", zh: "先玩爆！（KTV／網咖／拍貼機）", ko: "일단 놀러! (노래방 / PC방 / 네컷)" },
+    twist: {
+      en: "You only have 100 NTD / 5,000 KRW left in your pocket!",
+      zh: "你口袋只剩台幣 100 元（韓幣 5,000 元）！",
+      ko: "주머니에 5,000원(대만 100달러)밖에 없다면?"
+    },
+    reasons: [
+      ["I'm always starving", "考完肚子超餓", "시험 끝나면 너무 배고파요"],
+      ["I want to scream and relax", "想大叫好好紓壓", "스트레스 풀고 싶어요"],
+      ["we want to take photos", "想一起拍紀念照", "같이 사진 찍고 싶어요"],
+      ["eating is cheaper", "吃東西比較省錢", "먹는 게 덜 비싸요"]
+    ]
+  },
+
+  /* --- 🔥 第二段：核心 · 青少年真正在乎的社群、AI、升學、人際 --- */
+  {
+    id: "left-on-read",
+    type: "scale",
+    act: "🔥 社群禮儀", actKo: "🔥 SNS 매너", actEn: "🔥 Messaging",
+    en: "Your friend reads your text and doesn't reply for 3 hours. Are you upset?",
+    zh: "朋友已讀你 3 小時沒回，你會不爽或焦慮嗎？",
+    ko: "친구가 메시지를 읽고 3시간째 답이 없어요. 기분이 나빠요?",
+    left:  { en: "Not at all", zh: "完全沒差", ko: "전혀 상관없어요" },
+    right: { en: "Very upset!", zh: "超在意！", ko: "엄청 신경 쓰여요!" },
+    reasons: [
+      ["maybe they're busy", "對方可能在忙", "바쁠 수도 있으니까요"],
+      ["I do it too", "我自己也常已讀忘記回", "나도 그럴 때가 있어요"],
+      ["it feels rude", "感覺有點不禮貌", "좀 무례한 느낌이에요"],
+      ["I think they're mad", "會以為他在生我的氣", "나한테 화난 줄 알아요"],
+      ["it depends on the text", "看我傳什麼事", "무슨 내용인지에 따라 달라요"]
+    ]
+  },
+  {
+    id: "ugly-photo",
+    type: "dilemma",
+    act: "🔥 社群與友情", actKo: "🔥 SNS와 우정", actEn: "🔥 IG Story",
+    en: "Your friend posts an ugly photo of you on IG Story. What do you do?",
+    zh: "好朋友在 IG 限動發了你的醜照，你會怎麼做？",
+    ko: "친구가 인스타 스토리에 내 엽사를 올렸어요. 어떻게 해요?",
+    a: { en: "Tell them to delete it", zh: "直接叫他刪掉", ko: "바로 지우라고 해요" },
+    b: { en: "Laugh & post theirs too", zh: "笑一笑，發他的報復", ko: "웃고 나도 걔 엽사를 올려요" },
+    twist: {
+      en: "Your crush already saw that Story!",
+      zh: "你暗戀的人已經看過那則限動了！",
+      ko: "짝사랑하는 사람이 이미 그 스토리를 봤다면?"
+    },
+    reasons: [
+      ["it's just funny", "其實很好笑啊", "그냥 웃기니까요"],
+      ["it's too embarrassing", "真的太丟臉了", "너무 창피해요"],
+      ["Close Friends is okay", "設摯友的話可以", "친한 친구 공개면 괜찮아요"],
+      ["revenge is more fun", "反擊比較好玩", "복수가 더 재밌어요"]
+    ]
+  },
+  {
+    id: "night-before-test",
+    type: "dilemma",
+    act: "🔥 考試與睡眠", actKo: "🔥 시험과 잠", actEn: "🔥 Study vs Sleep",
+    en: "Hard test tomorrow, 2 hours left tonight. What do you do?",
+    zh: "明天要考超難的試，今晚只剩 2 小時，你選哪個？",
+    ko: "내일 어려운 시험이 있고 오늘 밤 2시간 남았어요. 어떻게 해요?",
+    a: { en: "Stay up late & study", zh: "硬撐熬夜讀完", ko: "밤새서 끝까지 공부해요" },
+    b: { en: "Go to sleep now", zh: "直接去睡，明天靠運氣", ko: "그냥 자고 내일 운에 맡겨요" },
+    twist: {
+      en: "Your parents will buy you a concert ticket or new phone if you pass!",
+      zh: "爸媽說只要考及格，就買演唱會門票或新手機給你！",
+      ko: "합격하면 부모님이 콘서트 티켓이나 새 폰을 사준다면?"
+    },
+    reasons: [
+      ["I can't think without sleep", "沒睡飽根本寫不出來", "잠을 안 자면 머리가 안 돌아가요"],
+      ["I can still memorize a bit", "多背一點算一點", "하나라도 더 외울 수 있어요"],
+      ["studying makes me feel safer", "有讀心裡比較踏實", "공부해야 마음이 편해요"],
+      ["it's already too late", "反正已經來不及了", "어차피 이미 늦었어요"]
+    ]
+  },
+  {
+    id: "ai-homework",
+    type: "scale",
+    act: "🔥 AI 與功課", actKo: "🔥 AI와 숙제", actEn: "🔥 AI & School",
+    en: "Using AI to write a school report — is it cheating?",
+    zh: "用 AI 寫學校的報告或心得，你覺得算作弊嗎？",
+    ko: "AI로 학교 보고서나 감상문을 쓰는 건 부정행위일까요?",
+    left:  { en: "Just a smart tool", zh: "只是聰明工具", ko: "그냥 똑똑한 도구" },
+    right: { en: "Total cheating!", zh: "完全算作弊！", ko: "완전 부정행위!" },
+    reasons: [
+      ["everyone uses AI now", "現在大家都在用", "요즘 다들 쓰니까요"],
+      ["it saves a lot of time", "可以省很多時間", "시간을 많이 아껴줘요"],
+      ["using it for ideas is okay", "找靈感可以，全抄不行", "아이디어만 얻는 건 괜찮아요"],
+      ["it's unfair to others", "對自己寫的人不公平", "직접 쓴 사람에게 불공평해요"],
+      ["you don't learn anything", "這樣自己學不到東西", "배우는 게 없어요"]
+    ]
+  },
+  {
+    id: "split-bill",
+    type: "dilemma",
+    act: "🔥 朋友算錢", actKo: "🔥 친구와 계산", actEn: "🔥 Paying Together",
+    en: "You eat out with friends. How do you usually pay?",
+    zh: "跟朋友出去吃飯，你們平常怎麼付錢？",
+    ko: "친구들과 밖에서 밥을 먹었어요. 보통 어떻게 계산해요?",
+    a: { en: "Split equally (Dutch pay)", zh: "大家平均分攤（AA 制）", ko: "똑같이 나눠요 (더치페이)" },
+    b: { en: "Pay only for my own food", zh: "各付自己點的", ko: "각자 시킨 것만 내요" },
+    twist: {
+      en: "One friend ordered the most expensive dish and ate it all alone!",
+      zh: "有個朋友點了最貴的那道，而且幾乎都自己吃光！",
+      ko: "친구 한 명이 제일 비싼 메뉴를 시켜서 혼자 거의 다 먹었다면?"
+    },
+    reasons: [
+      ["it's fast and easy", "這樣算最快最方便", "계산하기 편해요"],
+      ["it feels more fair", "這樣比較公平", "그게 더 공평해요"],
+      ["I hate awkward money talk", "不想算太細很尷尬", "돈 계산 따지기 어색해요"],
+      ["I eat less than others", "我吃得比別人少", "나는 남들보다 적게 먹어요"]
+    ]
+  },
+
+  /* --- 🌙 第三段：青春、外表與未來 --- */
+  {
+    id: "school-look",
+    type: "scale",
+    act: "🌙 外表與校園", actKo: "🌙 외모와 학교", actEn: "🌙 School Style",
+    en: "How much do you care about how you look at school?",
+    zh: "去學校上課時，你有多在意自己的穿搭或外表？",
+    ko: "학교 갈 때 외모나 스타일을 얼마나 신경 써요?",
+    left:  { en: "Comfort only!", zh: "舒服就好！", ko: "편한 게 최고!" },
+    right: { en: "Must look good!", zh: "一定要好看！", ko: "무조건 꾸며야 해요!" },
+    reasons: [
+      ["I'm too sleepy in the morning", "早上實在太想睡了", "아침에 너무 졸려요"],
+      ["looking good makes me happy", "好看心情會變好", "꾸미면 기분이 좋아요"],
+      ["we all wear uniforms", "反正大家都穿制服", "어차피 다 교복이잖아요"],
+      ["I care about photos", "怕隨時被拍照", "사진 찍힐 때 신경 쓰여요"],
+      ["nobody really looks", "其實沒人在看我", "사실 아무도 안 봐요"]
+    ]
+  },
+  {
+    id: "job-or-club",
+    type: "dilemma",
+    act: "🌙 青春選擇", actKo: "🌙 방과 후 선택", actEn: "🌙 Free Time",
+    en: "You get free time after school. Which do you choose?",
+    zh: "放學後多出自由時間，你會選哪個？",
+    ko: "방과 후에 자유 시간이 생겼어요. 어떤 걸 고를래요?",
+    a: { en: "Part-time job (Earn money)", zh: "去打工賺零用錢", ko: "알바해서 돈 벌기" },
+    b: { en: "Fun club or hang out", zh: "玩社團或跟朋友混", ko: "동아리나 친구랑 놀기" },
+    twist: {
+      en: "Your favorite idol / artist announced a concert in 2 months!",
+      zh: "你最愛的偶像／歌手宣布兩個月後要開演唱會！",
+      ko: "최애 아이돌이나 가수가 두 달 뒤에 콘서트를 연다면?"
+    },
+    reasons: [
+      ["I want my own money", "想自己賺錢自己花", "내 돈을 벌고 싶어요"],
+      ["high school is only once", "高中回憶只有一次", "고등학생 추억이 중요해요"],
+      ["I'm already too tired", "平常已經夠累了", "평소에도 너무 피곤해요"],
+      ["I want new experiences", "想累積社會經驗", "새로운 경험을 해보고 싶어요"]
+    ]
+  },
+  {
+    id: "dream-or-money",
+    type: "dilemma",
+    act: "🌙 未來想像", actKo: "🌙 미래의 나", actEn: "🌙 Future Job",
+    en: "For your future job, which matters more to you?",
+    zh: "選未來的工作時，哪一個對你更重要？",
+    ko: "미래의 직업을 고를 때, 무엇이 더 중요해요?",
+    a: { en: "Doing what I love (Less money)", zh: "做喜歡的事（錢少一點沒關係）", ko: "좋아하는 일 (돈은 좀 적어도 OK)" },
+    b: { en: "High salary (Boring job)", zh: "賺很多錢（工作無聊沒關係）", ko: "돈 많이 버는 일 (일은 지루해도 OK)" },
+    twist: {
+      en: "Job B gives you 3 days off every week!",
+      zh: "選 B 的話，每週放假三天（做四休三）！",
+      ko: "B를 고르면 매주 3일(주 4일제) 쉴 수 있다면?"
+    },
+    reasons: [
+      ["money supports my hobbies", "有錢下班就能玩興趣", "돈으로 취미를 즐길 수 있어요"],
+      ["a boring job feels painful", "做不喜歡的事會很痛苦", "싫어하는 일은 너무 힘들어요"],
+      ["I want to travel a lot", "我想存錢到處旅行", "여행을 많이 가고 싶어요"],
+      ["free time is everything", "有自己的時間最重要", "자유 시간이 제일 중요해요"]
+    ]
+  }
+];
+
+/* ===== 萬用追問 4 鍵 & 反應貼圖 & 聽不懂求救 ===== */
+const QUICK_ASKS = [
+  { id:'why', en:'Why did you choose that?', zh:'你為什麼選這個？', ko:'왜 그걸 골랐어요?' },
+  { id:'common', en:'Is it common in Taiwan / Korea?', zh:'在台灣／韓國常見嗎？', ko:'대만 / 한국에서 흔해요?' },
+  { id:'example', en:'Can you give one example?', zh:'可以舉一個例子嗎？', ko:'예시를 하나 들어줄래요?' },
+  { id:'you', en:'What about you?', zh:'那你呢？', ko:'너는 어때요?' }
+];
+const REACTS = [
+  { id:'laugh', emoji:'😂', en:'Haha!', zh:'哈哈', ko:'ㅋㅋ' },
+  { id:'wow',   emoji:'😮', en:'Really?!', zh:'真的假的', ko:'진짜요?!' },
+  { id:'same',  emoji:'🙋', en:'Same!', zh:'我也是', ko:'나도요!' },
+  { id:'shock', emoji:'🤯', en:'Culture shock!', zh:'文化衝擊', ko:'문화충격!' }
+];
+const HELPS = [
+  { id:'slow',  em:'🐢', en:'Slow down, please!', zh:'請說慢一點', ko:'조금 천천히 말해 주세요' },
+  { id:'again', em:'🔁', en:'Say that again, please?', zh:'請再說一次', ko:'다시 한 번 말해 줄래요?' },
+  { id:'mean',  em:'❓', en:'What does that mean?', zh:'那是什麼意思？', ko:'무슨 뜻이에요?' },
+  { id:'wait',  em:'⏱️', en:'Wait 10 seconds!', zh:'等我 10 秒！', ko:'10초만 기다려 주세요!' },
+  { id:'ok',    em:'👍', en:'Got it! Thanks!', zh:'懂了，謝謝！', ko:'이해했어요! 고마워요!' }
+];
+
+/* ===== 房間設定 ===== */
+const MAIN = [1,2,3,4,5,6].map(n => 'r'+n);
+const BACKUP = [1,2,3,4,5,6].map(n => 'b'+n);
+const TEST = [1,2,3,4,5,6].map(n => 't'+n);
+const ALL_ROOMS = [...MAIN, ...BACKUP, ...TEST];
+const roomName = id => ({r:'Room ', b:'Backup ', t:'Test '})[id[0]] + id.slice(1);
+const normRoom = v => { v = String(v||'').toLowerCase(); if(/^\d+$/.test(v)) v = 'r'+v; return ALL_ROOMS.includes(v) ? v : ''; };
+
+/* ===== 工具函式 ===== */
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const FLAG = side => side === 'kr' ? '🇰🇷' : '🇹🇼';
+
+/* ===== 語言系統（關鍵減負：預設台灣看 EN+中、韓國看 EN+한，一鍵可切三語） ===== */
+const LANG_LIST = [
+  ['zh', 'EN+中'],
+  ['ko', 'EN+한'],
+  ['tri', '三語'],
+  ['en', 'EN']
+];
+let activePane = null; // 測試模式下的當前模擬視窗
+function getLang(){
+  if(activePane) return activePane.lang || (activePane.side === 'kr' ? 'ko' : 'zh');
+  try{
+    const saved = localStorage.getItem('paf-lang');
+    if(saved && LANG_LIST.some(([k]) => k === saved)) return saved;
+  }catch(e){}
+  return mySide() === 'kr' ? 'ko' : 'zh';
+}
+function setLang(l){
+  if(activePane){ activePane.lang = l; render(true); return; }
+  try{ localStorage.setItem('paf-lang', l); }catch(e){}
+  render(true);
+}
+function nextLang(){
+  const cur = getLang();
+  const idx = LANG_LIST.findIndex(([k]) => k === cur);
+  setLang(LANG_LIST[(idx + 1) % LANG_LIST.length][0]);
+}
+// 純文字（給 toast / placeholder / title）
+function P(zh, ko, en){
+  const l = getLang();
+  if(l === 'ko') return ko || en || zh;
+  if(l === 'en') return en || zh;
+  if(l === 'tri') return `${zh} / ${ko}`;
+  return zh;
+}
+// 雙語/三語卡片主標題（大英文 + 乾淨小母語）
+function BI(en, zh, ko, cls='en-main'){
+  const l = getLang();
+  let sub = '';
+  if(l === 'zh' && zh) sub = `<span class="sub-line">${esc(zh)}</span>`;
+  else if(l === 'ko' && ko) sub = `<span class="sub-line">${esc(ko)}</span>`;
+  else if(l === 'tri') sub = `<span class="sub-line"><span class="tag-l">中</span>${esc(zh)}<br><span class="tag-l">한</span>${esc(ko)}</span>`;
+  return `<span class="${cls}">${esc(en)}</span>${sub}`;
+}
+// 按鈕內精簡文字（英文 + 單行母語）
+function BTN_TXT(en, zh, ko){
+  const l = getLang();
+  if(l === 'en') return `<span class="bi-en">${esc(en)}</span>`;
+  if(l === 'zh') return `<span class="bi-en">${esc(en)}</span><span class="bi-sub">${esc(zh)}</span>`;
+  if(l === 'ko') return `<span class="bi-en">${esc(en)}</span><span class="bi-sub">${esc(ko)}</span>`;
+  return `<span class="bi-en">${esc(en)}</span><span class="bi-sub">${esc(zh)} · ${esc(ko)}</span>`;
+}
+// 說明文字（非英文台詞，直接依語言顯示）
+function UI(zh, ko, en){
+  const l = getLang();
+  if(l === 'ko') return esc(ko || en || zh);
+  if(l === 'en') return esc(en || zh);
+  if(l === 'tri') return `${esc(zh)} · ${esc(ko)}`;
+  return esc(zh);
+}
+
+function toast(msg){
+  const el = $('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = 'show';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.className = ''; }, 2200);
+}
+function copyText(t, msg){
+  const fb = () => {
+    const m = document.createElement('div');
+    m.className = 'sheet-ov';
+    m.innerHTML = `<div class="sheet"><div class="sheet-h"><span>複製文字</span><button class="bx" onclick="this.closest('.sheet-ov').remove()">✕</button></div><div class="sheet-b"><textarea class="json-box" readonly>${esc(t)}</textarea></div></div>`;
+    document.body.appendChild(m);
+    const ta = m.querySelector('textarea'); ta.focus(); ta.select();
+  };
+  try{ navigator.clipboard.writeText(t).then(() => toast(msg || '已複製'), fb); }catch(e){ fb(); }
+}
+
+/* ===== 狀態與即時同步（Firebase + localStorage 備援） ===== */
+const URLP = new URLSearchParams(location.search);
+let mode = URLP.get('mode') || (URLP.get('r') ? 'room' : 'home'); // home | room | test | teacher
+let curRoom = normRoom(URLP.get('r')) || 'r1';
+let db = null, loaded = false, rooms = {};
+const LOCAL_KEY = 'paf-twkr-v1';
+
+// 裝置 ID 與個人資料
+function myUid(){
+  if(activePane) return activePane.uid;
+  const st = db ? localStorage : sessionStorage;
+  let id = st.getItem('paf-uid');
+  if(!id){ id = 'u' + Math.random().toString(36).slice(2, 10); st.setItem('paf-uid', id); }
+  return id;
+}
+function myProfile(r = curRoom){
+  if(activePane) return { name: activePane.name, side: activePane.side };
+  try{ return JSON.parse(sessionStorage.getItem(`paf-me:${r}`) || 'null'); }catch(e){ return null; }
+}
+function saveProfile(p, r = curRoom){
+  try{ sessionStorage.setItem(`paf-me:${r}`, JSON.stringify(p)); }catch(e){}
+}
+function clearProfile(r = curRoom){
+  try{ sessionStorage.removeItem(`paf-me:${r}`); }catch(e){}
+}
+function mySide(r = curRoom){
+  return myProfile(r)?.side || URLP.get('side') || '';
+}
+
+function S(r = curRoom){
+  const s = rooms[r] || {};
+  return {
+    live: !!s.live,
+    q: Number.isInteger(s.q) ? s.q : 0,
+    phase: s.phase || 'vote',       // vote | reveal | twist | finish
+    round: s.round || 1,
+    seats: s.seats || {},
+    votes: s.votes || {},           // uid -> { v: 1..5|'a'|'b', r: reasonIndex }
+    twists: s.twists || {},         // uid -> 'stay' | 'switch'
+    done: s.done || {},             // qIndex -> true
+    ask: s.ask || null,             // { id, by, ts }
+    help: s.help || null,           // { id, by, ts }
+    react: s.react || null,         // { id, by, ts }
+    spotSeed: s.spotSeed || 0
+  };
+}
+function setPath(obj, path, val){
+  const ks = path.split('/');
+  let o = obj;
+  for(let i = 0; i < ks.length - 1; i++){
+    if(typeof o[ks[i]] !== 'object' || o[ks[i]] === null) o[ks[i]] = {};
+    o = o[ks[i]];
+  }
+  if(val === null) delete o[ks.at(-1)];
+  else o[ks.at(-1)] = val;
+}
+function freshLocal(){ try{ return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}'); }catch(e){ return rooms; } }
+function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(rooms)); }catch(e){} render(); }
+
+function upd(patch, r = curRoom){
+  if(db){
+    const o = {};
+    for(const k in patch) o[`${BASE}/rooms/${r}/${k}`] = patch[k];
+    return db.ref().update(o).catch(() => toast(P('連線不穩，請再點一次', '연결이 불안정해요. 다시 눌러주세요', 'Connection error. Tap again.')));
+  }
+  rooms = freshLocal();
+  for(const k in patch) setPath(rooms, `${r}/${k}`, patch[k]);
+  saveLocal();
+  return Promise.resolve();
+}
+function wipeRooms(ids){
+  if(db){
+    const o = {};
+    ids.forEach(r => o[`${BASE}/rooms/${r}`] = null);
+    return db.ref().update(o);
+  }
+  rooms = freshLocal();
+  ids.forEach(r => delete rooms[r]);
+  saveLocal();
+}
+
+/* ===== 玩家列表、在線狀態、輪流隊長 ===== */
+function players(s){
+  return Object.entries(s.seats)
+    .filter(([, v]) => v && v.name)
+    .map(([uid, v]) => ({ uid, ...v }))
+    .sort((a, b) => (a.joined || 0) - (b.joined || 0));
+}
+function isOnline(p){
+  if(!p || p.on === false) return false;
+  return db ? true : (Date.now() - (p.t || 0) < 28000);
+}
+function onlinePlayers(s){
+  const ps = players(s);
+  const on = ps.filter(isOnline);
+  return on.length ? on : ps;
+}
+// 輪流隊長：盡量 🇹🇼 → 🇰🇷 → 🇹🇼 → 🇰🇷 交錯輪流！
+function roundCaptain(s){
+  const ps = onlinePlayers(s);
+  if(!ps.length) return null;
+  const tws = ps.filter(p => p.side === 'tw');
+  const krs = ps.filter(p => p.side === 'kr');
+  const interleaved = [];
+  const max = Math.max(tws.length, krs.length);
+  for(let i = 0; i < max; i++){
+    if(tws[i]) interleaved.push(tws[i]);
+    if(krs[i]) interleaved.push(krs[i]);
+  }
+  return interleaved[(s.round - 1) % interleaved.length] || ps[0];
+}
+function seatPresence(r = curRoom, uid = myUid()){
+  if(!db) return;
+  const s = S(r);
+  if(!s.seats[uid]) return;
+  const ref = db.ref(`${BASE}/rooms/${r}/seats/${uid}/on`);
+  ref.set(true);
+  ref.onDisconnect().set(false);
+}
+function joinRoom(name, side, r = curRoom, uid = myUid()){
+  const clean = String(name || '').trim().slice(0, 24);
+  if(!clean) return false;
+  if(!activePane){
+    saveProfile({ name: clean, side }, r);
+    // 第一次加入未手動切過語言時，依國籍設成最乾淨的 EN+母語
+    try{ if(!localStorage.getItem('paf-lang')) localStorage.setItem('paf-lang', side === 'kr' ? 'ko' : 'zh'); }catch(e){}
+  }
+  const existing = S(r).seats[uid];
+  upd({
+    [`seats/${uid}`]: {
+      name: clean,
+      side,
+      on: true,
+      t: Date.now(),
+      joined: existing?.joined || Date.now()
+    }
+  }, r).then(() => seatPresence(r, uid));
+  return true;
+}
+
+/* ===== 系統自動反差焦點（Spotlight） ===== */
+function computeSpotlight(s, topic){
+  const ps = players(s).filter(p => s.votes[p.uid]);
+  if(ps.length < 2) return null;
+  if(topic.type === 'scale'){
+    let best = null, bestScore = -1;
+    for(let i = 0; i < ps.length; i++){
+      for(let j = i + 1; j < ps.length; j++){
+        const a = ps[i], b = ps[j];
+        const diff = Math.abs(s.votes[a.uid].v - s.votes[b.uid].v);
+        const cross = a.side !== b.side ? 0.6 : 0; // 優先配對 1台灣 + 1韓國
+        const jitter = (((i * 7 + j * 13 + s.spotSeed * 5) % 10) * 0.01);
+        const score = diff + cross + jitter;
+        if(score > bestScore){ bestScore = score; best = [a, b, diff]; }
+      }
+    }
+    return best; // [pA, pB, diff]
+  }
+  // dilemma: 找 A 邊 1 人 vs B 邊 1 人（優先跨國）
+  const sideA = ps.filter(p => finalSide(s, p.uid) === 'a');
+  const sideB = ps.filter(p => finalSide(s, p.uid) === 'b');
+  if(!sideA.length || !sideB.length) return { sameAll: sideA.length ? 'a' : 'b' };
+  const pairs = [];
+  sideA.forEach(a => sideB.forEach(b => pairs.push([a, b, a.side !== b.side ? 1 : 0])));
+  pairs.sort((x, y) => y[2] - x[2]);
+  const pick = pairs[s.spotSeed % pairs.length];
+  return [pick[0], pick[1], 1];
+}
+function finalSide(s, uid){
+  const v = s.votes[uid]?.v;
+  if(v !== 'a' && v !== 'b') return '';
+  if(s.phase === 'twist' && s.twists[uid] === 'switch') return v === 'a' ? 'b' : 'a';
+  return v;
+}
+
+/* ===== 本地暫存（投票前選擇、已關閉的通知、抽屜狀態） ===== */
+const drafts = new Map();       // viewerKey -> { round, v, r }
+const dismissed = new Map();    // viewerKey -> { askTs, helpTs }
+const openSheets = new Map();   // viewerKey -> null | 'help' | 'topics' | 'json'
+let homeTab = 'main';
+let pickSideDraft = URLP.get('side') || '';
+let nameInputDraft = '';
+let lastReactTs = 0;
+
+function viewerKey(){
+  return (activePane ? activePane.uid : myUid()) + '|' + curRoom;
+}
+function getSheet(){ return openSheets.get(viewerKey()) || null; }
+function setSheet(v){ if(v) openSheets.set(viewerKey(), v); else openSheets.delete(viewerKey()); }
+function getDraft(s){
+  const k = viewerKey();
+  const d = drafts.get(k);
+  if(d && d.round === s.round) return d;
+  return { round: s.round, v: null, r: -1 };
+}
+function setDraft(s, patch){
+  const cur = getDraft(s);
+  drafts.set(viewerKey(), { ...cur, ...patch, round: s.round });
+  render();
+}
+function getDismiss(){
+  return dismissed.get(viewerKey()) || { askTs: 0, helpTs: 0 };
+}
+
+/* ===== 飄出反應貼圖動畫 ===== */
+let bursts = [];
+function triggerBurst(react){
+  if(!react || !react.ts || react.ts <= lastReactTs || Date.now() - react.ts > 6000) return;
+  lastReactTs = react.ts;
+  const item = REACTS.find(x => x.id === react.id);
+  if(!item) return;
+  const id = react.ts;
+  bursts.push({ id, text: `${item.emoji} ${react.by}: ${item.en}` });
+  renderBursts();
+  setTimeout(() => {
+    bursts = bursts.filter(b => b.id !== id);
+    renderBursts();
+  }, 2400);
+}
+function renderBursts(){
+  let box = $('burst-box');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'burst-box';
+    box.className = 'react-burst';
+    document.body.appendChild(box);
+  }
+  box.innerHTML = bursts.map(b => `<div class="burst-pill">${esc(b.text)}</div>`).join('');
+}
+
+/* ===== 動作處理 ===== */
+function checkAutoReveal(r = curRoom){
+  const s = S(r);
+  if(!s.live || s.phase !== 'vote') return;
+  const on = onlinePlayers(s);
+  if(on.length > 0 && on.every(p => s.votes[p.uid])){
+    setTimeout(() => {
+      const now = S(r);
+      if(now.round === s.round && now.phase === 'vote'){
+        const onNow = onlinePlayers(now);
+        if(onNow.length > 0 && onNow.every(p => now.votes[p.uid])){
+          upd({ phase: 'reveal' }, r);
+        }
+      }
+    }, 350);
+  }
+}
+
+const ACT = {
+  go: a => {
+    const [m, r] = a.split(',');
+    if(m === 'home') location.search = '';
+    else if(m === 'teacher') location.search = '?mode=teacher';
+    else if(m === 'test') location.search = `?mode=test${r ? '&r=' + r : ''}`;
+    else location.search = `?r=${r || 'r1'}`;
+  },
+  homeTab: a => { homeTab = a; render(true); },
+  pickSide: a => {
+    pickSideDraft = a;
+    if(!activePane){
+      try{ if(!localStorage.getItem('paf-lang')) localStorage.setItem('paf-lang', a === 'kr' ? 'ko' : 'zh'); }catch(e){}
+    }
+    render(true);
+  },
+  leaveRoom: () => {
+    const uid = myUid();
+    const s = S();
+    if(s.seats[uid]) upd({ [`seats/${uid}/on`]: false });
+    clearProfile();
+    location.search = '';
+  },
+  kick: a => {
+    const [r, uid] = a.split('|');
+    const s = S(r);
+    const patch = { [`seats/${uid}`]: null, [`votes/${uid}`]: null, [`twists/${uid}`]: null };
+    if(s.help?.uid === uid) patch.help = null;
+    if(s.ask?.uid === uid) patch.ask = null;
+    upd(patch, r);
+  },
+  startGame: () => {
+    upd({ live: true, q: 0, phase: 'vote', round: 1, votes: null, twists: null, done: null, ask: null, help: null, spotSeed: 0 });
+  },
+  choose: a => {
+    const s = S();
+    const v = TOPICS[s.q].type === 'scale' ? +a : a;
+    setDraft(s, { v });
+  },
+  reason: a => {
+    const s = S();
+    const d = getDraft(s);
+    const idx = +a;
+    setDraft(s, { r: d.r === idx ? -1 : idx });
+  },
+  lockVote: () => {
+    const s = S(), uid = myUid(), d = getDraft(s);
+    if(s.phase !== 'vote' || d.v == null) return;
+    upd({ [`votes/${uid}`]: { v: d.v, r: d.r } }).then(() => checkAutoReveal());
+  },
+  forceReveal: () => {
+    const s = S();
+    if(s.phase === 'vote') upd({ phase: 'reveal' });
+  },
+  openTwist: () => {
+    const s = S();
+    if(s.phase === 'reveal' && TOPICS[s.q].type === 'dilemma'){
+      upd({ phase: 'twist', twists: null, ask: null });
+    }
+  },
+  twistPick: a => {
+    const s = S(), uid = myUid();
+    if(s.phase !== 'twist') return;
+    upd({ [`twists/${uid}`]: a });
+  },
+  shuffleSpot: () => {
+    const s = S();
+    upd({ spotSeed: (s.spotSeed || 0) + 1 });
+  },
+  nextTopic: () => {
+    const s = S();
+    const donePatch = { [`done/q${s.q}`]: true };
+    let nextQ = -1;
+    for(let i = s.q + 1; i < TOPICS.length; i++){
+      if(!s.done['q'+i]){ nextQ = i; break; }
+    }
+    if(nextQ < 0){
+      for(let i = 0; i < TOPICS.length; i++){
+        if(i !== s.q && !s.done['q'+i]){ nextQ = i; break; }
+      }
+    }
+    if(nextQ < 0){
+      upd({ ...donePatch, phase: 'finish', ask: null });
+      return;
+    }
+    upd({ ...donePatch, q: nextQ, phase: 'vote', round: s.round + 1, votes: null, twists: null, ask: null, spotSeed: 0 });
+  },
+  jumpTopic: a => {
+    const idx = +a, s = S();
+    if(!TOPICS[idx]) return;
+    setSheet(null);
+    upd({ live: true, q: idx, phase: 'vote', round: s.round + 1, votes: null, twists: null, ask: null, spotSeed: 0 });
+  },
+  quickAsk: a => {
+    const s = S(), uid = myUid(), me = s.seats[uid];
+    if(!me) return;
+    upd({ ask: { id: a, by: me.name, side: me.side, uid, ts: Date.now() } });
+  },
+  react: a => {
+    const s = S(), uid = myUid(), me = s.seats[uid];
+    if(!me) return;
+    const payload = { id: a, by: me.name, ts: Date.now() };
+    upd({ react: payload });
+    triggerBurst(payload);
+  },
+  sendHelp: a => {
+    const s = S(), uid = myUid(), me = s.seats[uid];
+    if(!me) return;
+    setSheet(null);
+    if(a === 'ok'){
+      upd({ help: { id: 'ok', by: me.name, side: me.side, uid, ts: Date.now() } });
+      setTimeout(() => { if(S().help?.id === 'ok') upd({ help: null }); }, 4000);
+      return;
+    }
+    upd({ help: { id: a, by: me.name, side: me.side, uid, ts: Date.now() } });
+  },
+  dismissAsk: () => {
+    const d = getDismiss();
+    d.askTs = S().ask?.ts || Date.now();
+    dismissed.set(viewerKey(), d);
+    render(true);
+  },
+  dismissHelp: () => {
+    const d = getDismiss();
+    d.helpTs = S().help?.ts || Date.now();
+    dismissed.set(viewerKey(), d);
+    render(true);
+  },
+  clearHelp: a => upd({ help: null }, a || curRoom),
+  openHelp: () => { setSheet(getSheet() === 'help' ? null : 'help'); render(true); },
+  openTopics: () => { setSheet(getSheet() === 'topics' ? null : 'topics'); render(true); },
+  closeSheet: () => { setSheet(null); render(true); },
+  cycleLang: () => nextLang(),
+  resetRoom: a => {
+    const r = a || curRoom;
+    Promise.resolve(wipeRooms([r])).then(() => {
+      if(mode === 'test' && r === curRoom){
+        testPanes.forEach(p => withPane(p, () => joinRoom(p.name, p.side, curRoom, p.uid)));
+      }
+      toast(`已重置 ${roomName(r)}`);
+    });
+  },
+  copyLink: a => copyText(a, '已複製房間連結！'),
+  copyAllLinks: () => {
+    const base = location.origin + location.pathname;
+    const fmt = (title, list) => title + '\n' + list.map(r => `${roomName(r)}：${base}?r=${r}`).join('\n');
+    copyText(`${GAME_TITLE}｜${GAME_SUBTITLE}\n（每組只需同一個連結，進入後再選台灣或韓國！）\n\n${fmt('【正式房間 Room 1–6】', MAIN)}\n\n${fmt('【備用房間 Backup 1–6】', BACKUP)}`, '已複製所有房間連結！');
+  },
+  openJson: () => { setSheet('json'); render(true); },
+  copyJson: () => copyText(JSON.stringify(TOPICS, null, 2), '已複製題目 JSON！'),
+  /* 測試模式控制 */
+  testAdd: a => {
+    const side = a;
+    const count = testPanes.filter(p => p.side === side).length + 1;
+    const namesTW = ['阿豪','小美','柏宇','佳穎','承恩'];
+    const namesKR = ['Minji','Jihoon','Soyeon','Hyunwoo','Yuna'];
+    const pool = side === 'tw' ? namesTW : namesKR;
+    const name = pool[(count - 1) % pool.length] + (count > pool.length ? count : '');
+    const p = { uid: `${curRoom}-${side}${Date.now().toString(36)}`, name, side, lang: side === 'kr' ? 'ko' : 'zh' };
+    testPanes.push(p);
+    withPane(p, () => joinRoom(p.name, p.side, curRoom, p.uid));
+    render();
+  },
+  testRm: () => {
+    if(testPanes.length <= 2) return;
+    const p = testPanes.pop();
+    upd({ [`seats/${p.uid}`]: null, [`votes/${p.uid}`]: null, [`twists/${p.uid}`]: null });
+    render();
+  },
+  testAutoVote: () => {
+    const s = S();
+    const t = TOPICS[s.q];
+    if(!s.live) { ACT.startGame(); return; }
+    if(s.phase === 'vote'){
+      const patch = {};
+      testPanes.forEach((p, idx) => {
+        if(!s.votes[p.uid]){
+          const v = t.type === 'scale'
+            ? (p.side === 'tw' ? [1,2,2,3][idx % 4] : [4,5,3,5][idx % 4])
+            : (idx % 2 === 0 ? 'a' : 'b');
+          const r = Math.floor(Math.random() * t.reasons.length);
+          patch[`votes/${p.uid}`] = { v, r };
+        }
+      });
+      upd(patch).then(() => checkAutoReveal());
+    } else if(s.phase === 'twist'){
+      const patch = {};
+      testPanes.forEach((p, idx) => {
+        if(!s.twists[p.uid]) patch[`twists/${p.uid}`] = idx % 2 === 0 ? 'switch' : 'stay';
+      });
+      upd(patch);
+    }
+  },
+  /* 教師登入與控制 */
+  tLogin: async () => {
+    const el = $('tpw');
+    if(!el) return;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(el.value));
+    const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    if(hash === TEACHER_PW_HASH){
+      try{ localStorage.setItem('paf-teacher', hash); }catch(e){}
+      render(true);
+    }else{
+      el.value = '';
+      el.placeholder = '密碼錯誤，請再試一次';
+    }
+  },
+  tLogout: () => { try{ localStorage.removeItem('paf-teacher'); }catch(e){} ACT.go('home'); },
+  tSet: a => { tTab = a; tRoom = (a==='main'?MAIN:a==='backup'?BACKUP:TEST)[0]; render(); },
+  tPick: a => { tRoom = a; render(); },
+  tResetSet: a => {
+    const ids = a === 'main' ? MAIN : a === 'backup' ? BACKUP : TEST;
+    wipeRooms(ids);
+    toast('已重置整組房間');
+  }
+};
+
+/* ===== 測試模式（多視窗模擬 2 TW + 2 KR） ===== */
+let testPanes = [];
+function initTestPanes(){
+  testPanes = [
+    { uid: `${curRoom}-tw1`, name: '阿豪', side: 'tw', lang: 'zh' },
+    { uid: `${curRoom}-tw2`, name: '小美', side: 'tw', lang: 'zh' },
+    { uid: `${curRoom}-kr1`, name: 'Minji', side: 'kr', lang: 'ko' },
+    { uid: `${curRoom}-kr2`, name: 'Jihoon', side: 'kr', lang: 'ko' }
+  ];
+  testPanes.forEach(p => {
+    const s = S();
+    if(!s.seats[p.uid]) withPane(p, () => joinRoom(p.name, p.side, curRoom, p.uid));
+  });
+}
+function withPane(pane, fn){
+  const prev = activePane;
+  activePane = pane;
+  try{ return fn(); } finally { activePane = prev; }
+}
+
+/* ===== 畫面渲染 ===== */
+function viewHome(){
+  const list = homeTab === 'main' ? MAIN : BACKUP;
+  const titleHtml = GAME_TITLE.includes('&')
+    ? `${esc(GAME_TITLE.split('&')[0])}<em>&amp;</em>${esc(GAME_TITLE.split('&')[1])}`
+    : esc(GAME_TITLE);
+  return `<div class="home-wrap">
+    <div class="brand-badge">🇹🇼 × 🇰🇷 1–5 vs 1–5 · Zero Prep</div>
+    <h1 class="brand-title">${titleHtml}</h1>
+    <p class="brand-sub">${esc(GAME_SUBTITLE)}<small>點一下，看反差，聊一句！｜누르고, 비교하고, 한마디!</small></p>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">
+      <b style="font-size:16px">選房間 · 방 선택</b>
+      <span class="seg">
+        <button class="${homeTab==='main'?'on':''}" data-act="homeTab" data-a="main">Room 1–6</button>
+        <button class="${homeTab==='backup'?'on':''}" data-act="homeTab" data-a="backup">Backup 1–6</button>
+      </span>
+    </div>
+    <div class="room-grid">
+      ${list.map(r => `<button class="room-tile" data-act="go" data-a="room,${r}"><b>${r.slice(1)}</b><small>${homeTab==='main'?'Room':'Backup'}</small></button>`).join('')}
+    </div>
+    <div class="home-foot">
+      <span>${db ? '🟢 即時同步中' : '🟡 單機試用模式'}</span>
+      <button class="link-btn" data-act="go" data-a="test,t1">🧪 測試房間 Test</button>
+      <button class="link-btn" data-act="go" data-a="teacher">👩‍🏫 教師總覽 Teacher</button>
+    </div>
+  </div>`;
+}
+
+function viewJoin(){
+  const side = pickSideDraft;
+  return `<div class="shell">
+    <div class="topbar">
+      <button class="pill home-mini" data-act="go" data-a="home">←</button>
+      <span class="pill room">${roomName(curRoom)}</span>
+      <span class="sp"></span>
+      <button class="pill lang-btn" data-act="cycleLang">🌐 ${LANG_LIST.find(([k])=>k===getLang())[1]}</button>
+    </div>
+    <div class="stage" style="justify-content:center">
+      <form class="card" data-join-form>
+        <h2 style="font-size:22px;margin-bottom:4px">加入 ${roomName(curRoom)} · 방 참가하기</h2>
+        <p style="font-size:14px;color:var(--muted)">1. 選你的隊伍　2. 輸入名字　3. 按加入！<br>1. 팀 선택 · 2. 이름 입력 · 3. 참가!</p>
+        <div class="side-grid">
+          <button type="button" class="side-btn tw ${side==='tw'?'sel':''}" data-act="pickSide" data-a="tw">
+            <span class="flag">🇹🇼</span><b>台灣</b><small>Taiwan</small>
+          </button>
+          <button type="button" class="side-btn kr ${side==='kr'?'sel':''}" data-act="pickSide" data-a="kr">
+            <span class="flag">🇰🇷</span><b>한국</b><small>Korea</small>
+          </button>
+        </div>
+        <input class="name-input" name="nick" value="${esc(nameInputDraft)}" maxlength="24" autocomplete="off" placeholder="${side==='kr' ? '이름 또는 닉네임 (예: Minji)' : '你的英文名或暱稱（例：Leo / 阿豪）'}" required>
+        <button type="submit" class="big-go ready" style="margin-top:14px" ${!side ? 'disabled' : ''}>
+          ${side==='kr' ? '방에 들어가기 ▶' : side==='tw' ? '加入房間 ▶' : '請先選台灣或韓國 · 팀을 먼저 선택하세요'}
+        </button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function viewLobby(s){
+  const ps = players(s);
+  const tws = ps.filter(p => p.side === 'tw');
+  const krs = ps.filter(p => p.side === 'kr');
+  const uid = myUid();
+  const chip = p => `<span class="p-chip ${p.side} ${p.uid===uid?'me':''} ${isOnline(p)?'':'off'}">
+    <i class="dot ${isOnline(p)?'on':''}"></i>${esc(p.name)}
+    ${p.uid!==uid ? `<button class="kick-x" data-act="kick" data-a="${curRoom}|${p.uid}" title="移除">✕</button>` : ''}
+  </span>`;
+  return `<div class="stage">
+    <div class="card">
+      <div class="topic-meta">
+        <span class="cat-tag">${roomName(curRoom)} · ${UI('等待大家加入','모두 들어오길 기다리는 중','Waiting for everyone')}</span>
+        <button class="link-btn" data-act="copyLink" data-a="${esc(location.origin+location.pathname+'?r='+curRoom)}">🔗 ${UI('複製連結','링크 복사','Copy link')}</button>
+      </div>
+      <h2 style="font-size:22px">${UI('大家都進來後，按「開始」就能玩！','모두 들어오면 시작 버튼을 눌러요!','Press Start when everyone is here!')}</h2>
+      <div class="teams">
+        <div class="team-box tw">
+          <div class="team-head"><span>🇹🇼 Taiwan</span><span>${tws.length}</span></div>
+          <div class="p-list">${tws.map(chip).join('') || `<span style="font-size:13px;color:var(--muted)">${UI('等待中…','대기 중…','Waiting…')}</span>`}</div>
+        </div>
+        <div class="team-box kr">
+          <div class="team-head"><span>🇰🇷 Korea</span><span>${krs.length}</span></div>
+          <div class="p-list">${krs.map(chip).join('') || `<span style="font-size:13px;color:var(--muted)">${UI('等待中…','대기 중…','Waiting…')}</span>`}</div>
+        </div>
+      </div>
+      <div class="say-box" style="margin-top:8px">
+        <div class="say-label">👋 ${UI('破冰第一句（照唸就好）','첫 인사 (그대로 읽어봐요)','Say hi first!')}</div>
+        <div class="say-line">Hi everyone! I'm ${esc(s.seats[uid]?.name || '')}. Nice to meet you!</div>
+      </div>
+      <div class="how3">
+        <div><span>👆</span><b>1. ${UI('選立場','선택하기','Pick')}</b></div>
+        <div><span>👀</span><b>2. ${UI('看反差','비교하기','Compare')}</b></div>
+        <div><span>⚡</span><b>3. ${UI('翻轉＋聊 1 句','반전 + 한마디','Flip & Talk')}</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="dock">
+    <button class="big-go ready" data-act="startGame">▶ ${UI('開始交流！ Start','시작하기! Start','Start Game!')} (${ps.length})</button>
+    <div class="dock-sub">
+      <span>${UI('12 個台韓話題 · 約 1 小時','12개 주제 · 약 1시간','12 Topics · ~1 hour')}</span>
+      <button class="link-btn" data-act="leaveRoom">${UI('換名字／離開','이름 바꾸기 / 나가기','Change name')}</button>
+    </div>
+  </div>`;
+}
+
+function viewVote(s, topic){
+  const uid = myUid();
+  const locked = !!s.votes[uid];
+  const d = locked ? s.votes[uid] : getDraft(s);
+  const on = onlinePlayers(s);
+  const votedCount = on.filter(p => s.votes[p.uid]).length;
+
+  let controls = '';
+  if(topic.type === 'scale'){
+    controls = `<div class="scale-row">
+      ${[1,2,3,4,5].map(n => `<button type="button" class="scale-btn ${d.v===n?'sel':''}" data-act="choose" data-a="${n}" ${locked?'disabled':''}>${n}</button>`).join('')}
+    </div>
+    <div class="scale-ends">
+      <div>${BTN_TXT('1 · '+topic.left.en, topic.left.zh, topic.left.ko)}</div>
+      <div>${BTN_TXT('5 · '+topic.right.en, topic.right.zh, topic.right.ko)}</div>
+    </div>`;
+  } else {
+    controls = `<div class="ab-grid">
+      <button type="button" class="ab-btn a ${d.v==='a'?'sel':''}" data-act="choose" data-a="a" ${locked?'disabled':''}>
+        <span class="ab-letter">A</span>${BTN_TXT(topic.a.en, topic.a.zh, topic.a.ko)}
+      </button>
+      <button type="button" class="ab-btn b ${d.v==='b'?'sel':''}" data-act="choose" data-a="b" ${locked?'disabled':''}>
+        <span class="ab-letter">B</span>${BTN_TXT(topic.b.en, topic.b.zh, topic.b.ko)}
+      </button>
+    </div>`;
+  }
+
+  const reasons = `<div class="reason-wrap">
+    <div class="reason-title">💡 ${UI('加選 1 個理由（選了等等直接照唸！可略過）','이유 1개 고르기 (고르면 바로 읽을 수 있어요! 선택사항)','Pick 1 quick reason (optional)')}</div>
+    <div class="chips">
+      ${topic.reasons.map((r, i) => `<button type="button" class="r-chip ${d.r===i?'sel':''}" data-act="reason" data-a="${i}" ${locked?'disabled':''}>${BTN_TXT(r[0], r[1], r[2])}</button>`).join('')}
+    </div>
+  </div>`;
+
+  const waitingPills = on.map(p => `<span class="p-chip ${p.side}" style="padding:3px 9px;font-size:12px">${FLAG(p.side)} ${esc(p.name)} ${s.votes[p.uid] ? '✓' : '…'}</span>`).join('');
+
+  return `<div class="stage">
+    <div class="card">
+      <div class="topic-meta">
+        <span class="cat-tag">${UI(topic.act, topic.actKo, topic.actEn)}</span>
+        <span class="mode-tag">${topic.type==='scale' ? '🌡️ 1–5 Scale' : '⚖️ A / B + ⚡Flip'}</span>
+      </div>
+      ${BI(topic.en, topic.zh, topic.ko)}
+      ${controls}
+      ${reasons}
+    </div>
+    <div class="p-list" style="justify-content:center">${waitingPills}</div>
+  </div>
+  <div class="dock">
+    ${locked
+      ? `<button class="big-go waiting" disabled>✓ ${UI(`已鎖定！等其他人 (${votedCount}/${on.length})`,`선택 완료! 기다리는 중 (${votedCount}/${on.length})`,`Locked! Waiting (${votedCount}/${on.length})`)}</button>`
+      : `<button class="big-go ${d.v!=null?'ready':''}" data-act="lockVote" ${d.v==null?'disabled':''}>${d.v!=null ? '✓ '+UI('鎖定我的答案！ Ready','내 선택 확정! Ready','Lock my choice!') : '👆 '+UI('先點上面的一個選項','위에서 하나를 골라주세요','Tap a choice above first')}</button>`}
+    <div class="dock-sub">
+      <span>${UI('大家都按鎖定後會自動開牌','모두 확정하면 자동으로 공개돼요','Reveals automatically when all lock')}</span>
+      ${votedCount > 0 ? `<button class="link-btn" data-act="forceReveal">${UI('直接開牌 →','바로 공개 →','Reveal now →')}</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function personalSentence(s, topic, uid){
+  const v = s.votes[uid];
+  if(!v) return null;
+  const r = topic.reasons[v.r];
+  let choiceEn = '', choiceZh = '', choiceKo = '';
+  if(topic.type === 'scale'){
+    choiceEn = String(v.v); choiceZh = `${v.v} 分`; choiceKo = `${v.v}번`;
+  } else {
+    const side = finalSide(s, uid);
+    const opt = topic[side];
+    choiceEn = side.toUpperCase(); choiceZh = side.toUpperCase(); choiceKo = side.toUpperCase();
+    if(s.phase === 'twist' && s.twists[uid] === 'switch'){
+      return {
+        en: `I switched to ${choiceEn} because of the twist!`,
+        zh: `我改選 ${choiceZh}，因為那個翻轉條件！`,
+        ko: `반전 조건 때문에 ${choiceKo}로 바꿨어요!`
+      };
+    }
+    if(!r) return {
+      en: `I chose ${choiceEn}: "${opt.en}".`,
+      zh: `我選 ${choiceZh}（${opt.zh}）。`,
+      ko: `저는 ${choiceKo}(${opt.ko})를 골랐어요.`
+    };
+  }
+  if(r){
+    return {
+      en: `I chose ${choiceEn} because ${r[0]}.`,
+      zh: `我選 ${choiceZh}，因為${r[1]}。`,
+      ko: `저는 ${choiceKo}를 골랐어요. ${r[2]}`
+    };
+  }
+  return {
+    en: `I chose ${choiceEn}. What about you?`,
+    zh: `我選 ${choiceZh}。那你呢？`,
+    ko: `저는 ${choiceKo}를 골랐어요. 너는 어때요?`
+  };
+}
+
+function viewRevealOrTwist(s, topic){
+  const uid = myUid();
+  const ps = players(s);
+  const captain = roundCaptain(s);
+  const isCap = captain && captain.uid === uid;
+  const isTwist = s.phase === 'twist';
+
+  /* 1. 翻轉卡區塊（僅在 dilemma + twist 階段置頂出現） */
+  let twistBlock = '';
+  if(isTwist && topic.twist){
+    const orig = s.votes[uid]?.v;
+    const other = orig === 'a' ? 'B' : 'A';
+    const myTw = s.twists[uid];
+    twistBlock = `<div class="twist-box">
+      <span class="twist-badge">⚡ PLOT TWIST · ${UI('條件翻轉！你會變嗎？','반전 카드! 생각이 바뀌나요?','Will you change?')}</span>
+      ${BI(topic.twist.en, topic.twist.zh, topic.twist.ko, 'en-main')}
+      ${orig ? `<div class="twist-btns">
+        <button class="twist-btn stay ${myTw==='stay'?'sel':''}" data-act="twistPick" data-a="stay">✊ ${BTN_TXT(`Stay (${orig.toUpperCase()})`, `不變（留在 ${orig.toUpperCase()}）`, `그대로 (${orig.toUpperCase()})`)}</button>
+        <button class="twist-btn ${myTw==='switch'?'sel':''}" data-act="twistPick" data-a="switch">🔄 ${BTN_TXT(`Switch to ${other}!`, `跳槽改選 ${other}！`, `${other}로 바꿀래요!`)}</button>
+      </div>` : ''}
+    </div>`;
+  }
+
+  /* 2. 視覺開牌結果 */
+  let resultVisual = '';
+  if(topic.type === 'scale'){
+    const cols = [1,2,3,4,5].map(n => {
+      const who = ps.filter(p => s.votes[p.uid]?.v === n);
+      return `<div class="col5 ${who.length?'has':''}">
+        ${who.map(p => `<span class="mini-tag ${p.side}" title="${esc(p.name)}">${FLAG(p.side)} ${esc(p.name)}</span>`).join('')}
+        <div class="col5-num">${n}</div>
+      </div>`;
+    }).join('');
+    const avgOf = side => {
+      const arr = ps.filter(p => p.side === side && s.votes[p.uid]).map(p => s.votes[p.uid].v);
+      return arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1) : '—';
+    };
+    resultVisual = `<div class="chart5">${cols}</div>
+      <div class="scale-ends"><span>1 · ${UI(topic.left.zh, topic.left.ko, topic.left.en)}</span><span>5 · ${UI(topic.right.zh, topic.right.ko, topic.right.en)}</span></div>
+      <div class="avg-bar">
+        <span class="avg-pill tw">🇹🇼 ${UI('台灣平均','대만 평균','TW avg')}: ${avgOf('tw')}</span>
+        <span class="avg-pill kr">🇰🇷 ${UI('韓國平均','한국 평균','KR avg')}: ${avgOf('kr')}</span>
+      </div>`;
+  } else {
+    const listA = ps.filter(p => finalSide(s, p.uid) === 'a');
+    const listB = ps.filter(p => finalSide(s, p.uid) === 'b');
+    const total = listA.length + listB.length || 1;
+    const pctA = Math.round(listA.length / total * 100);
+    const personCard = p => {
+      const v = s.votes[p.uid];
+      const r = v && topic.reasons[v.r];
+      const switched = isTwist && s.twists[p.uid] === 'switch';
+      return `<div class="res-person">
+        <b>${FLAG(p.side)} ${esc(p.name)}${switched ? `<span class="switch-badge">🔄 ${UI('跳槽！','변경!','Switched!')}</span>` : ''}</b>
+        ${r ? `<small>“${esc(r[0])}”</small>` : ''}
+      </div>`;
+    };
+    resultVisual = `<div class="split-bar"><div class="split-a" style="width:${pctA}%"></div><div class="split-b" style="width:${100-pctA}%"></div></div>
+      <div class="ab-res">
+        <div class="res-col a">
+          <div class="res-head"><span>A · ${esc(topic.a.en)}</span><span>${listA.length}</span></div>
+          <small style="color:#475569;margin-top:-4px">${UI(topic.a.zh, topic.a.ko, '')}</small>
+          ${listA.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
+        </div>
+        <div class="res-col b">
+          <div class="res-head"><span>B · ${esc(topic.b.en)}</span><span>${listB.length}</span></div>
+          <small style="color:#475569;margin-top:-4px">${UI(topic.b.zh, topic.b.ko, '')}</small>
+          ${listB.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
+        </div>
+      </div>`;
+  }
+
+  /* 3. 自動反差焦點 */
+  let spotHtml = '';
+  const switchers = isTwist ? ps.filter(p => s.twists[p.uid] === 'switch') : [];
+  if(isTwist && switchers.length){
+    spotHtml = `<div class="spotlight" style="background:#fff7ed;border-color:#fdba74">
+      <div><b>🔄 ${UI('有人跳槽了！問他為什麼改選：','생각이 바뀐 사람! 이유를 물어봐요:','Someone switched! Ask why:')}</b><div style="margin-top:3px">${switchers.map(p=>`${FLAG(p.side)} ${esc(p.name)}`).join('、')}</div></div>
+    </div>`;
+  } else {
+    const spot = computeSpotlight(s, topic);
+    if(spot && spot.sameAll){
+      spotHtml = `<div class="spotlight" style="background:#f0fdf4;border-color:#86efac">
+        <b>🎉 ${UI('台韓超有默契！全部人都選了同一邊！','대만×한국 찰떡궁합! 모두 같은 선택!','Everyone chose the same side!')}</b>
+      </div>`;
+    } else if(Array.isArray(spot)){
+      const [a, b] = spot;
+      const va = topic.type==='scale' ? s.votes[a.uid].v : finalSide(s, a.uid).toUpperCase();
+      const vb = topic.type==='scale' ? s.votes[b.uid].v : finalSide(s, b.uid).toUpperCase();
+      spotHtml = `<div class="spotlight">
+        <div>
+          <div style="font-size:12px;color:var(--muted);font-weight:800">🎯 ${UI('不知道先問誰？先聽這兩位說 1 句！','누구부터 말할지 고민되면 이 두 분부터!','Start with these two (1 sentence each!):')}</div>
+          <b>${FLAG(a.side)} ${esc(a.name)} (${va})　↔　${FLAG(b.side)} ${esc(b.name)} (${vb})</b>
+        </div>
+        <button class="pill" data-act="shuffleSpot">🎲 ${UI('換人','바꾸기','Shuffle')}</button>
+      </div>`;
+    }
+  }
+
+  /* 4. 個人一句話小抄 */
+  const line = personalSentence(s, topic, uid);
+  const sayHtml = line ? `<div class="say-box">
+    <div class="say-label">🗣️ ${UI('輪到你時，照唸這 1 句就好！','내 차례가 오면 이 한 문장만 읽어요!','Your 1-sentence line:')}</div>
+    <div class="say-line">${esc(line.en)}</div>
+    <div style="font-size:13px;opacity:.85;margin-top:2px">${UI(line.zh, line.ko, '')}</div>
+  </div>` : '';
+
+  /* 5. 萬用追問 4 鍵 + 反應貼圖 */
+  const toolsHtml = `<div class="tools-card">
+    <div class="tool-row">
+      <span style="font-size:12px;font-weight:800;color:var(--muted)">${UI('按貼圖互動','반응 보내기','React')}:</span>
+      ${REACTS.map(r => `<button class="react-btn" data-act="react" data-a="${r.id}">${r.emoji} ${r.en}</button>`).join('')}
+    </div>
+    <div class="tool-row">
+      <span style="font-size:12px;font-weight:800;color:var(--muted)">${UI('不知道問什麼？點一句放大給大家看','질문 카드 (누르면 모두에게 보여요)','Tap to ask everyone')}:</span>
+      ${QUICK_ASKS.map(q => `<button class="ask-btn" data-act="quickAsk" data-a="${q.id}">💬 ${esc(q.en)} <span style="opacity:.7;font-weight:600">· ${UI(q.zh, q.ko, '')}</span></button>`).join('')}
+    </div>
+  </div>`;
+
+  /* 6. 底部唯一主按鈕（清楚分出本題隊長＋不卡死的代按） */
+  const wantTwist = topic.type === 'dilemma' && !isTwist;
+  const nextAct = wantTwist ? 'openTwist' : 'nextTopic';
+  const nextCls = wantTwist ? 'twist' : 'next';
+  const nextLabel = wantTwist
+    ? `⚡ ${UI('打開翻轉條件！ Open Twist!','반전 카드 열기! Open Twist!','Open Plot Twist!')}`
+    : `${UI('下一題 ▶ Next Topic','다음 주제 ▶ Next Topic','Next Topic ▶')}`;
+
+  const dockMain = isCap
+    ? `<button class="big-go ${nextCls}" data-act="${nextAct}">${nextLabel}</button>`
+    : `<button class="big-go waiting" data-act="${nextAct}" style="opacity:.85">${nextLabel}</button>`;
+
+  const capInfo = captain
+    ? `👑 ${UI(`本題小隊長：${FLAG(captain.side)} ${esc(captain.name)}`,`이번 라운드 리더: ${FLAG(captain.side)} ${esc(captain.name)}`,`Round leader: ${FLAG(captain.side)} ${esc(captain.name)}`)}`
+    : '';
+
+  return `<div class="stage">
+    ${twistBlock}
+    <div class="card">
+      <div class="topic-meta">
+        <span class="cat-tag">${UI(topic.act, topic.actKo, topic.actEn)}</span>
+        <span class="mode-tag">${isTwist ? '⚡ Twist Live' : '👀 Revealed'}</span>
+      </div>
+      ${BI(topic.en, topic.zh, topic.ko)}
+      ${resultVisual}
+    </div>
+    ${spotHtml}
+    ${sayHtml}
+    ${toolsHtml}
+  </div>
+  <div class="dock">
+    ${dockMain}
+    <div class="dock-sub">
+      <span>${capInfo}${isCap ? ' ('+UI('輪到你按！','내가 누를 차례!','Your turn!')+')' : ''}</span>
+      <button class="link-btn" data-act="openTopics">📋 ${UI('選別題','주제 목록','All topics')}</button>
+    </div>
+  </div>`;
+}
+
+function viewFinish(s){
+  return `<div class="stage" style="justify-content:center">
+    <div class="card" style="text-align:center;padding:28px 18px">
+      <div style="font-size:56px;margin-bottom:8px">🎉</div>
+      <h2 style="font-size:26px">${UI('今天的話題全部聊完啦！','오늘의 주제를 모두 마쳤어요!','All topics complete!')}</h2>
+      <p style="color:var(--muted);margin:8px 0 16px">${UI('大家都超棒！最後一起截圖合照吧 📸','모두 수고했어요! 마지막으로 같이 스크린샷 찍어요 📸','Awesome job! Take a group screenshot together 📸')}</p>
+      <div class="say-box" style="text-align:left">
+        <div class="say-label">👋 ${UI('結尾道別（照唸就好）','마무리 인사','Say goodbye!')}</div>
+        <div class="say-line">Thank you so much! It was super fun talking with you!</div>
+      </div>
+    </div>
+  </div>
+  <div class="dock">
+    <button class="big-go ready" data-act="openTopics">📋 ${UI('挑一題再聊一次','주제 골라서 한 번 더','Pick a topic again')}</button>
+    <div class="dock-sub">
+      <span>${roomName(curRoom)}</span>
+      <button class="link-btn" data-act="startGame">${UI('從第 1 題重玩','처음부터 다시','Restart from Topic 1')}</button>
+    </div>
+  </div>`;
+}
+
+function viewRoom(){
+  const s = S();
+  const uid = myUid();
+  const prof = myProfile();
+  if(!s.seats[uid]){
+    if(!activePane && prof && !pickSideDraft && !nameInputDraft){
+      pickSideDraft = prof.side;
+      nameInputDraft = prof.name;
+    }
+    return viewJoin();
+  }
+
+  const topic = TOPICS[s.q] || TOPICS[0];
+  const doneCount = Object.keys(s.done).length;
+  const dis = getDismiss();
+
+  /* 非阻斷式頂部提示條（追問 & 聽不懂） */
+  let banners = '';
+  if(s.help && s.help.ts !== dis.helpTs){
+    const h = HELPS.find(x => x.id === s.help.id);
+    if(h){
+      banners += `<div class="banner help">
+        <span>${h.em} ${FLAG(s.help.side)} ${esc(s.help.by)}: <b>${esc(h.en)}</b> <span style="opacity:.8">(${UI(h.zh, h.ko, '')})</span></span>
+        <button class="bx" data-act="dismissHelp">✕</button>
+      </div>`;
+    }
+  }
+  if(s.ask && s.ask.ts !== dis.askTs){
+    const q = QUICK_ASKS.find(x => x.id === s.ask.id);
+    if(q){
+      banners += `<div class="banner ask">
+        <span>💬 ${FLAG(s.ask.side)} ${esc(s.ask.by)}: <b>${esc(q.en)}</b> <span style="opacity:.8">(${UI(q.zh, q.ko, '')})</span></span>
+        <button class="bx" data-act="dismissAsk">✕</button>
+      </div>`;
+    }
+  }
+
+  let body = '';
+  if(!s.live) body = viewLobby(s);
+  else if(s.phase === 'finish') body = viewFinish(s);
+  else if(s.phase === 'vote') body = viewVote(s, topic);
+  else body = viewRevealOrTwist(s, topic);
+
+  /* 彈出抽屜（僅在點擊頂部 🆘 或 題目進度 時才出現） */
+  let sheet = '';
+  const curSheet = getSheet();
+  if(curSheet === 'help'){
+    sheet = `<div class="sheet-ov" data-act="closeSheet"><div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-h"><span>🆘 ${UI('聽不懂或需要暫停？點一下大家都會看到','도움이 필요해요? 누르면 모두에게 보여요','Need help? Tap one')}</span><button class="bx" data-act="closeSheet">✕</button></div>
+      <div class="sheet-b">
+        ${HELPS.map(h => `<button class="help-opt ${s.help?.id===h.id?'active':''}" data-act="sendHelp" data-a="${h.id}">
+          <span class="em">${h.em}</span><span>${BTN_TXT(h.en, h.zh, h.ko)}</span>
+        </button>`).join('')}
+      </div>
+    </div></div>`;
+  } else if(curSheet === 'topics'){
+    sheet = `<div class="sheet-ov" data-act="closeSheet"><div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-h"><span>📋 ${UI(`選擇話題（已完成 ${doneCount}/${TOPICS.length}）`,`주제 선택 (${doneCount}/${TOPICS.length})`,`Choose a topic (${doneCount}/${TOPICS.length})`)}</span><button class="bx" data-act="closeSheet">✕</button></div>
+      <div class="sheet-b">
+        ${TOPICS.map((t, i) => `<button class="topic-item ${i===s.q?'cur':''} ${s.done['q'+i]?'done':''}" data-act="jumpTopic" data-a="${i}">
+          <span class="topic-num">${s.done['q'+i]?'✓':i+1}</span>
+          <span><small style="color:var(--muted)">${UI(t.act, t.actKo, t.actEn)} · ${t.type==='scale'?'🌡️ 1-5':'⚖️ A/B+⚡'}</small>${BTN_TXT(t.en, t.zh, t.ko)}</span>
+        </button>`).join('')}
+      </div>
+    </div></div>`;
+  }
+
+  return `<div class="shell">
+    <div class="topbar">
+      <button class="pill home-mini" data-act="go" data-a="home" title="回首頁">⌂</button>
+      <span class="pill room">${roomName(curRoom)}</span>
+      ${s.live ? `<button class="pill prog" data-act="openTopics">📋 ${s.q+1} / ${TOPICS.length}</button>` : ''}
+      <button class="pill help-btn ${s.help&&s.help.id!=='ok'?'lit':''}" data-act="openHelp">🆘 ${UI('聽不懂','도움','Help')}</button>
+      <button class="pill lang-btn" data-act="cycleLang">🌐 ${LANG_LIST.find(([k])=>k===getLang())[1]}</button>
+    </div>
+    ${banners ? `<div class="banners">${banners}</div>` : ''}
+    ${body}
+    ${sheet}
+  </div>`;
+}
+
+/* ===== 測試房間視圖 ===== */
+function viewTest(){
+  const cols = Math.min(testPanes.length, 4);
+  return `<div class="test-wrap">
+    <div class="test-bar">
+      <button data-act="go" data-a="home">⌂ 首頁</button>
+      <b>🧪 測試模式 · ${roomName(curRoom)}</b>
+      <span class="seg" style="background:#334155">
+        ${TEST.map(t => `<button class="${curRoom===t?'on':''}" style="${curRoom===t?'background:#fff;color:#1e293b':'color:#cbd5e1'}" data-act="go" data-a="test,${t}">T${t.slice(1)}</button>`).join('')}
+      </span>
+      <span class="sp"></span>
+      <button data-act="testAutoVote" style="background:#15803d;color:#fff;border:0">🤖 幫大家一鍵投票</button>
+      <button data-act="testAdd" data-a="tw">＋🇹🇼</button>
+      <button data-act="testAdd" data-a="kr">＋🇰🇷</button>
+      <button data-act="testRm">－減少</button>
+      <button data-act="resetRoom" data-a="${curRoom}" style="background:#b91c1c;color:#fff;border:0">重置房間</button>
+    </div>
+    <div class="test-grid" style="--cols:${cols}">
+      ${testPanes.map((p, i) => `<div class="pane ${p.side}" data-pane="${i}">
+        <div class="pane-head"><span>${FLAG(p.side)} ${esc(p.name)}</span><span>${p.side==='tw'?'EN+中':'EN+한'}</span></div>
+        <div class="pane-body">${withPane(p, viewRoom)}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ===== 教師總覽 ===== */
+let tTab = 'main', tRoom = 'r1';
+function isTeacherOK(){ try{ return localStorage.getItem('paf-teacher') === TEACHER_PW_HASH; }catch(e){ return false; } }
+function viewTeacher(){
+  if(!isTeacherOK()){
+    return `<div class="home-wrap" style="max-width:380px">
+      <div class="card">
+        <h2 style="margin-bottom:6px">👩‍🏫 教師總覽</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">請輸入教師密碼（與原遊戲相同）</p>
+        <input id="tpw" class="name-input" type="password" placeholder="密碼" onkeydown="if(event.key==='Enter')ACT.tLogin()">
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="big-go ready" data-act="tLogin">進入</button>
+          <button data-act="go" data-a="home">回首頁</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const list = tTab === 'main' ? MAIN : tTab === 'backup' ? BACKUP : TEST;
+  if(!list.includes(tRoom)) tRoom = list[0];
+  const s = S(tRoom);
+  const ps = players(s);
+  const twCount = ps.filter(p => p.side === 'tw').length;
+  const krCount = ps.filter(p => p.side === 'kr').length;
+  const base = location.origin + location.pathname;
+  const phaseName = !s.live ? '等待開始' : s.phase === 'finish' ? '全部完成' : `第 ${s.q+1} 題 · ${s.phase==='vote'?'投票中':s.phase==='twist'?'翻轉中':'開牌聊天中'}`;
+
+  let jsonSheet = '';
+  if(getSheet() === 'json'){
+    jsonSheet = `<div class="sheet-ov" data-act="closeSheet"><div class="sheet" style="width:min(720px,96vw)" onclick="event.stopPropagation()">
+      <div class="sheet-h"><span>📝 題目 JSON（共 ${TOPICS.length} 題，可直接修改 index.html 內的 TOPICS）</span><button class="bx" data-act="closeSheet">✕</button></div>
+      <div class="sheet-b">
+        <textarea class="json-box" readonly>${esc(JSON.stringify(TOPICS, null, 2))}</textarea>
+        <button class="big-go ready" data-act="copyJson">📋 複製整份 JSON</button>
+      </div>
+    </div></div>`;
+  }
+
+  return `<div class="teach-wrap">
+    <div class="teach-bar">
+      <button data-act="go" data-a="home">⌂ 首頁</button>
+      <b>👩‍🏫 ${esc(GAME_TITLE)} 教師總覽</b>
+      <span class="seg">
+        <button class="${tTab==='main'?'on':''}" data-act="tSet" data-a="main">正式</button>
+        <button class="${tTab==='backup'?'on':''}" data-act="tSet" data-a="backup">備用</button>
+        <button class="${tTab==='test'?'on':''}" data-act="tSet" data-a="test">測試</button>
+      </span>
+      <span class="sp"></span>
+      <button data-act="openJson">📝 題目 JSON</button>
+      <button data-act="copyAllLinks" style="background:#0f766e;color:#fff;border:0">🔗 複製全部連結</button>
+      <button data-act="tResetSet" data-a="${tTab}" style="background:#b91c1c;color:#fff;border:0">重置這組全部</button>
+      <button class="link-btn" data-act="tLogout">登出</button>
+    </div>
+    <div class="rchip-grid">
+      ${list.map(r => {
+        const rs = S(r), rps = players(rs);
+        const twC = rps.filter(p=>p.side==='tw').length, krC = rps.filter(p=>p.side==='kr').length;
+        const alert = rs.help && rs.help.id !== 'ok';
+        return `<button class="rchip ${r===tRoom?'sel':''}" data-act="tPick" data-a="${r}">
+          <b>${roomName(r)} ${alert ? '🆘' : ''}</b>
+          <span>🇹🇼${twC} 🇰🇷${krC}</span>
+          <span style="opacity:.75">${!rs.live?'大廳':`#${rs.q+1} ${rs.phase}`}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px">
+        <b style="font-size:20px">${roomName(tRoom)}</b>
+        <span class="pill prog">${phaseName}</span>
+        <span>🇹🇼 ${twCount} 人 · 🇰🇷 ${krCount} 人</span>
+        <span class="sp"></span>
+        ${tTab==='test'
+          ? `<button data-act="go" data-a="test,${tRoom}">🧪 開啟測試畫面</button>`
+          : `<button data-act="copyLink" data-a="${esc(base+'?r='+tRoom)}">🔗 複製此房連結（台韓共用）</button>`}
+        <button data-act="resetRoom" data-a="${tRoom}" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5">重置這間</button>
+      </div>
+      ${s.help && s.help.id!=='ok' ? `<div class="banner help" style="margin-bottom:10px"><span>🆘 ${FLAG(s.help.side)} ${esc(s.help.by)}：${HELPS.find(x=>x.id===s.help.id)?.zh || ''}</span><button class="bx" data-act="clearHelp" data-a="${tRoom}">清除</button></div>` : ''}
+      <div class="p-list" style="margin-bottom:12px">
+        ${ps.map(p => `<span class="p-chip ${p.side} ${isOnline(p)?'':'off'}"><i class="dot ${isOnline(p)?'on':''}"></i>${FLAG(p.side)} ${esc(p.name)}<button class="kick-x" data-act="kick" data-a="${tRoom}|${p.uid}">✕</button></span>`).join('') || '<span style="color:var(--muted)">目前沒有人</span>'}
+      </div>
+      <div style="font-size:14px;color:var(--muted)">
+        目前題目：<b>${s.live && TOPICS[s.q] ? `${s.q+1}. ${esc(TOPICS[s.q].zh)} (${esc(TOPICS[s.q].en)})` : '尚未開始'}</b> · 已完成 ${Object.keys(s.done).length} / ${TOPICS.length} 題
+      </div>
+    </div>
+    ${jsonSheet}
+  </div>`;
+}
+
+/* ===== 主 Render ===== */
+let lastStepKey = '';
+function render(force = false){
+  if(!loaded) return;
+  // 若使用者正在輸入名字或密碼，背景同步不打斷焦點
+  const ae = document.activeElement;
+  if(!force && ae && (ae.name === 'nick' || ae.id === 'tpw')) return;
+
+  const s = S();
+  const stepKey = `${mode}|${curRoom}|${s.live}|${s.round}|${s.q}|${s.phase}`;
+  const stepped = stepKey !== lastStepKey;
+  lastStepKey = stepKey;
+
+  const paneScrolls = stepped ? [] : [...document.querySelectorAll('.pane-body')].map(el => el.scrollTop);
+  document.body.classList.toggle('test-mode', mode === 'test');
+  let html = '';
+  if(mode === 'home') html = viewHome();
+  else if(mode === 'teacher') html = viewTeacher();
+  else if(mode === 'test') html = viewTest();
+  else html = viewRoom();
+
+  $('app').innerHTML = html;
+  if(stepped){
+    if(mode === 'room') window.scrollTo(0, 0);
+  }else{
+    document.querySelectorAll('.pane-body').forEach((el, i) => { el.scrollTop = paneScrolls[i] || 0; });
+  }
+  if(mode === 'room' || mode === 'test'){
+    const r = s.react;
+    if(r) triggerBurst(r);
+  }
+}
+
+/* ===== 全域事件委派 ===== */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if(!btn || btn.disabled) return;
+  const act = btn.dataset.act, arg = btn.dataset.a;
+  if(!ACT[act]) return;
+  const paneEl = mode === 'test' ? btn.closest('[data-pane]') : null;
+  if(paneEl) withPane(testPanes[+paneEl.dataset.pane], () => ACT[act](arg));
+  else ACT[act](arg);
+});
+document.addEventListener('input', e => {
+  if(e.target.name === 'nick') nameInputDraft = e.target.value;
+});
+document.addEventListener('submit', e => {
+  if(!e.target.matches('[data-join-form]')) return;
+  e.preventDefault();
+  const nick = e.target.elements.nick.value.trim();
+  if(!pickSideDraft || !nick) return;
+  nameInputDraft = '';
+  joinRoom(nick, pickSideDraft);
+  render(true);
+});
+
+/* ===== 啟動與連線 ===== */
+function loadScript(src){
+  return new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = no;
+    document.head.appendChild(s);
+  });
+}
+async function init(){
+  document.title = `${GAME_TITLE}｜${GAME_SUBTITLE}`;
+  if(FIREBASE_CONFIG){
+    try{
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+      db.ref(BASE + '/rooms').on('value', snap => {
+        rooms = snap.val() || {};
+        loaded = true;
+        if(mode === 'test' && !testPanes.length) initTestPanes();
+        render();
+      });
+      db.ref('.info/connected').on('value', snap => {
+        if(snap.val() === true && mode === 'room') seatPresence();
+      });
+      return;
+    }catch(e){
+      console.warn('Firebase fallback to localStorage', e);
+      db = null;
+    }
+  }
+  rooms = freshLocal();
+  loaded = true;
+  if(mode === 'test') initTestPanes();
+  window.addEventListener('storage', e => {
+    if(e.key === LOCAL_KEY){ rooms = freshLocal(); render(); }
+  });
+  setInterval(() => {
+    if(mode === 'room'){
+      const uid = myUid();
+      const cur = freshLocal();
+      if(cur[curRoom]?.seats?.[uid]){
+        cur[curRoom].seats[uid].t = Date.now();
+        cur[curRoom].seats[uid].on = true;
+        try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(cur)); }catch(e){}
+      }
+    }
+  }, 8000);
+  render();
+}
+init();
+</script>
+</body>
+</html>
