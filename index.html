@@ -269,6 +269,35 @@ h1,h2,h3,p{margin:0}
 .say-label{font-size:12px;font-weight:800;color:#0369a1;margin-bottom:3px}
 .say-line{font-size:19px;font-weight:800;line-height:1.3;color:#0f172a}
 
+/* ===== 輪流發言接力盒（誰問、問誰、問什麼、誰答 一目了然！） ===== */
+.turn-box{border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:10px;background:#fffdf9}
+.turn-box.is-asker{background:#ffedd5}
+.turn-box.is-speaker{background:#e0f2fe}
+.turn-box.is-listen{background:#fefce8}
+.turn-box.is-done{background:#dcfce7;text-align:center}
+.turn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.role-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800;border:2px solid var(--ink);background:#18181b;color:#fde047}
+.turn-box.is-asker .role-badge{background:#ea580c;color:#fff}
+.turn-box.is-speaker .role-badge{background:#0284c7;color:#fff}
+.turn-box.is-done .role-badge{background:#16a34a;color:#fff}
+.turn-progress{font-size:12px;font-weight:800;color:#475569;background:#fff;padding:3px 9px;border-radius:99px;border:1.5px solid var(--ink)}
+.turn-q{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.turn-q .q-who{font-size:12px;font-weight:800;color:#64748b;margin-bottom:3px}
+.turn-q .q-en{font-size:20px;font-weight:800;line-height:1.3;color:#18181b}
+.turn-q .q-sub{font-size:14px;font-weight:700;color:#475569;margin-top:3px}
+.swap-row{display:flex;flex-wrap:wrap;gap:6px}
+.swap-btn{padding:6px 10px;border-radius:12px;font-size:12px;font-weight:800;border:2px solid var(--ink);background:#fff;color:#18181b}
+.swap-btn.on{background:#18181b;color:#fde047}
+.reply-list{display:flex;flex-direction:column;gap:7px}
+.reply-card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;box-shadow:2px 2px 0 var(--ink)}
+.reply-card b{display:block;font-size:17px;color:#0f172a;line-height:1.3}
+.reply-card small{display:block;font-size:13px;color:#475569;margin-top:2px;font-weight:700}
+.queue-strip{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px;border-top:2px dashed rgba(24,24,27,.15)}
+.q-dot{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:#475569}
+.q-dot.now{background:#fde047;color:#18181b}
+.q-dot.done{background:#dcfce7;color:#166534;opacity:.75}
+.outcome-bar{background:#18181b;color:#fde047;border-radius:16px;padding:11px 14px;font-size:16px;font-weight:800;text-align:center;box-shadow:4px 4px 0 #ea580c}
+
 /* ===== 反應貼圖與萬用追問列 ===== */
 .tools-card{background:#fffdf9;border:2.5px solid var(--ink);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 var(--ink)}
 .tool-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -404,6 +433,11 @@ const TOPICS = [
       ["I drink iced all year", "我一年四季都喝冰的", "1년 내내 아이스만 마셔요"],
       ["my hands get too cold", "拿冰的手會太凍", "손이 너무 시려워요"],
       ["hot drinks warm me up", "喝熱的才暖和", "따뜻해야 몸이 녹아요"]
+    ],
+    twistReplies: [
+      ["My hands would freeze!", "手真的會凍僵啦！", "손이 얼어붙을 거예요!"],
+      ["Cold or not, I still want iced!", "不管多冷我還是要喝冰的！", "얼어 죽어도 아이스예요!"],
+      ["I can drink it inside first!", "我可以先在店裡喝完！", "가게 안에서 먼저 마시면 돼요!"]
     ]
   },
   {
@@ -442,6 +476,11 @@ const TOPICS = [
       ["I want to scream and relax", "想大叫好好紓壓", "스트레스 풀고 싶어요"],
       ["we want to take photos", "想一起拍紀念照", "같이 사진 찍고 싶어요"],
       ["eating is cheaper", "吃東西比較省錢", "먹는 게 덜 비싸요"]
+    ],
+    twistReplies: [
+      ["That's not enough money to play!", "這點錢根本不夠去玩！", "그 돈으론 놀기 부족해요!"],
+      ["Convenience store food is enough!", "去超商買吃的就很爽了！", "편의점 음식이면 충분해요!"],
+      ["I'll borrow money from a friend!", "我會先跟朋友借錢！", "친구한테 돈 빌릴 거예요!"]
     ]
   },
 
@@ -482,6 +521,11 @@ const TOPICS = [
       ["it's too embarrassing", "真的太丟臉了", "너무 창피해요"],
       ["Close Friends is okay", "設摯友的話可以", "친한 친구 공개면 괜찮아요"],
       ["revenge is more fun", "反擊比較好玩", "복수가 더 재밌어요"]
+    ],
+    twistReplies: [
+      ["My crush saw it! Delete it NOW!", "暗戀對象看到了，現在馬上刪！", "짝사랑이 봤으니 당장 지워요!"],
+      ["Maybe my crush thinks it's cute!", "說不定他覺得很可愛啊！", "귀여워할 수도 있잖아요!"],
+      ["Too late, they already saw it!", "來不及啦，反正已經被看到了！", "이미 봤으니 늦었어요!"]
     ]
   },
   {
@@ -503,6 +547,11 @@ const TOPICS = [
       ["I can still memorize a bit", "多背一點算一點", "하나라도 더 외울 수 있어요"],
       ["studying makes me feel safer", "有讀心裡比較踏實", "공부해야 마음이 편해요"],
       ["it's already too late", "反正已經來不及了", "어차피 이미 늦었어요"]
+    ],
+    twistReplies: [
+      ["I'll drink coffee and stay up!", "為了這個我灌咖啡也要熬夜！", "커피 마시고 밤샐 거예요!"],
+      ["A concert ticket changes everything!", "演唱會門票太誘人了！", "콘서트 티켓은 못 참죠!"],
+      ["Still no, I really need sleep!", "還是不行，沒睡真的撐不住！", "그래도 잠이 최고예요!"]
     ]
   },
   {
@@ -541,6 +590,11 @@ const TOPICS = [
       ["it feels more fair", "這樣比較公平", "그게 더 공평해요"],
       ["I hate awkward money talk", "不想算太細很尷尬", "돈 계산 따지기 어색해요"],
       ["I eat less than others", "我吃得比別人少", "나는 남들보다 적게 먹어요"]
+    ],
+    twistReplies: [
+      ["That's totally unfair!", "那樣真的太不公平了！", "그건 진짜 불공평해요!"],
+      ["They should pay for that dish!", "那道最貴的應該他自己出！", "그 메뉴는 따로 내라고 할래요!"],
+      ["I'd still split, it's too awkward.", "我還是會平分，開口太尷尬。", "어색해서 그냥 나눌 것 같아요."]
     ]
   },
 
@@ -581,6 +635,11 @@ const TOPICS = [
       ["high school is only once", "高中回憶只有一次", "고등학생 추억이 중요해요"],
       ["I'm already too tired", "平常已經夠累了", "평소에도 너무 피곤해요"],
       ["I want new experiences", "想累積社會經驗", "새로운 경험을 해보고 싶어요"]
+    ],
+    twistReplies: [
+      ["I need ticket money right now!", "我現在就要賺門票錢！", "당장 티켓 값을 벌어야 해요!"],
+      ["I'll just ask my parents for help!", "我直接跟爸媽求救！", "부모님께 부탁할래요!"],
+      ["I don't go to concerts anyway!", "我平常沒在追演唱會！", "콘서트엔 관심 없어요!"]
     ]
   },
   {
@@ -602,8 +661,19 @@ const TOPICS = [
       ["a boring job feels painful", "做不喜歡的事會很痛苦", "싫어하는 일은 너무 힘들어요"],
       ["I want to travel a lot", "我想存錢到處旅行", "여행을 많이 가고 싶어요"],
       ["free time is everything", "有自己的時間最重要", "자유 시간이 제일 중요해요"]
+    ],
+    twistReplies: [
+      ["3 days off every week is heaven!", "做四休三根本是天堂！", "주 4일제는 천국이죠!"],
+      ["I can do my hobby on my days off!", "放假三天剛好做喜歡的事！", "쉬는 3일에 취미를 하면 돼요!"],
+      ["Still no, 4 boring days is too long!", "還是不要，無聊四天也很痛苦！", "지루한 4일도 너무 길어요!"]
     ]
   }
+];
+
+const NO_SWITCH_REPLIES = [
+  ["Maybe if I get a lot of money!", "除非給我很多錢！", "돈을 많이 주면 바꿀래요!"],
+  ["Only for my best friend!", "只有為了最好的朋友才會！", "제일 친한 친구 때문이라면요!"],
+  ["Nothing! I never change my mind!", "不管怎樣我都不會變！", "무슨 일이 있어도 안 바꿔요!"]
 ];
 
 /* ===== 萬用追問 4 鍵 & 反應貼圖 & 聽不懂求救 ===== */
@@ -753,7 +823,7 @@ function S(r = curRoom){
   return {
     live: !!s.live,
     q: Number.isInteger(s.q) ? s.q : 0,
-    phase: s.phase || 'vote',       // vote | reveal | twist | finish
+    phase: s.phase || 'vote',       // vote | reveal | twist | twist_talk | finish
     round: s.round || 1,
     seats: s.seats || {},
     votes: s.votes || {},           // uid -> { v: 1..5|'a'|'b', r: reasonIndex }
@@ -762,6 +832,12 @@ function S(r = curRoom){
     ask: s.ask || null,             // { id, by, ts }
     help: s.help || null,           // { id, by, ts }
     react: s.react || null,         // { id, by, ts }
+    talkQueue: Object.values(s.talkQueue || {}),
+    turnIdx: s.turnIdx || 0,
+    askVar: s.askVar || 0,
+    twistQueue: Object.values(s.twistQueue || {}),
+    twistIdx: s.twistIdx || 0,
+    twistOutcome: s.twistOutcome || '',
     spotSeed: s.spotSeed || 0
   };
 }
@@ -890,8 +966,139 @@ function computeSpotlight(s, topic){
 function finalSide(s, uid){
   const v = s.votes[uid]?.v;
   if(v !== 'a' && v !== 'b') return '';
-  if(s.phase === 'twist' && s.twists[uid] === 'switch') return v === 'a' ? 'b' : 'a';
+  if((s.phase === 'twist' || s.phase === 'twist_talk') && s.twists[uid] === 'switch') return v === 'a' ? 'b' : 'a';
   return v;
+}
+
+/* ===== 輪流發言接力排程（確保每人都知道誰問誰、問什麼、誰回答） ===== */
+function buildTalkQueue(s, topic){
+  const voted = players(s).filter(p => s.votes[p.uid]);
+  if(voted.length < 2) return [];
+  const spot = computeSpotlight(s, topic);
+  const queue = [];
+  const usedSpeakers = new Set();
+
+  // 第 1、2 棒：反差最大的跨國雙人互相問答！
+  if(Array.isArray(spot)){
+    const [a, b] = spot;
+    queue.push({ asker: a.uid, speaker: b.uid });
+    queue.push({ asker: b.uid, speaker: a.uid });
+    usedSpeakers.add(b.uid);
+    usedSpeakers.add(a.uid);
+  }
+
+  // 其餘還沒講過的同學，台韓交錯排隊，優先由對方國籍發問
+  const rest = voted.filter(p => !usedSpeakers.has(p.uid));
+  const twRest = rest.filter(p => p.side === 'tw');
+  const krRest = rest.filter(p => p.side === 'kr');
+  const orderedRest = [];
+  for(let i = 0; i < Math.max(twRest.length, krRest.length); i++){
+    if(krRest[i]) orderedRest.push(krRest[i]);
+    if(twRest[i]) orderedRest.push(twRest[i]);
+  }
+  const askCount = {};
+  queue.forEach(t => { askCount[t.asker] = (askCount[t.asker] || 0) + 1; });
+
+  orderedRest.forEach(sp => {
+    const opp = voted.filter(p => p.uid !== sp.uid && p.side !== sp.side);
+    const pool = opp.length ? opp : voted.filter(p => p.uid !== sp.uid);
+    pool.sort((x, y) => (askCount[x.uid] || 0) - (askCount[y.uid] || 0));
+    const asker = pool[0];
+    askCount[asker.uid] = (askCount[asker.uid] || 0) + 1;
+    queue.push({ asker: asker.uid, speaker: sp.uid });
+  });
+  return queue;
+}
+
+function buildTwistQueue(s){
+  const voted = players(s).filter(p => s.votes[p.uid]);
+  if(voted.length < 2) return { outcome: 'none', queue: [] };
+  const switchers = voted.filter(p => s.twists[p.uid] === 'switch');
+  const stayers = voted.filter(p => s.twists[p.uid] !== 'switch');
+
+  let outcome = 'switched';
+  if(switchers.length === 0) outcome = 'none';
+  else if(stayers.length === 0) outcome = 'all';
+
+  const queue = [];
+  if(outcome === 'switched'){
+    // 讓「堅持不變的人」拷問「跳槽的人」（最多 3 位，節奏明快）
+    switchers.slice(0, 3).forEach((sw, idx) => {
+      const oppStay = stayers.filter(p => p.side !== sw.side);
+      const pool = oppStay.length ? oppStay : stayers;
+      const asker = pool[idx % pool.length];
+      queue.push({ asker: asker.uid, speaker: sw.uid });
+    });
+  } else {
+    // 沒人動搖 或 全員大翻盤：挑 1 台灣 + 1 韓國各回答 1 句收尾！
+    const tws = voted.filter(p => p.side === 'tw');
+    const krs = voted.filter(p => p.side === 'kr');
+    if(tws.length && krs.length){
+      queue.push({ asker: tws[0].uid, speaker: krs[0].uid });
+      queue.push({ asker: krs[0].uid, speaker: tws[0].uid });
+    } else {
+      queue.push({ asker: voted[0].uid, speaker: voted[1].uid });
+    }
+  }
+  return { outcome, queue };
+}
+
+function turnQuestion(s, topic, speakerUid, variant){
+  const sp = s.seats[speakerUid];
+  const name = sp?.name || '';
+  const countryEn = sp?.side === 'kr' ? 'Korea' : 'Taiwan';
+  const countryZh = sp?.side === 'kr' ? '韓國' : '台灣';
+  const countryKo = sp?.side === 'kr' ? '한국' : '대만';
+  const v = s.votes[speakerUid]?.v;
+  const vLabel = topic.type === 'scale' ? String(v ?? '') : String(v || '').toUpperCase();
+  const list = [
+    {
+      en: `${name}, you chose ${vLabel}! Why?`,
+      zh: `${name}，你選了 ${vLabel}！為什麼？`,
+      ko: `${name}, ${vLabel}을(를) 골랐네요! 왜요?`
+    },
+    {
+      en: `${name}, is this common in ${countryEn}?`,
+      zh: `${name}，這在${countryZh}很常見嗎？`,
+      ko: `${name}, 이건 ${countryKo}에서 흔한 편이에요?`
+    },
+    {
+      en: `${name}, can you give one example?`,
+      zh: `${name}，可以舉一個例子嗎？`,
+      ko: `${name}, 예시를 하나 들어줄래요?`
+    },
+    {
+      en: `${name}, what about your friends?`,
+      zh: `${name}，你的朋友也都這樣嗎？`,
+      ko: `${name}, 친구들도 보통 그래요?`
+    }
+  ];
+  return { cur: list[variant] || list[0], list };
+}
+
+function twistQuestion(s, speakerUid){
+  const sp = s.seats[speakerUid];
+  const name = sp?.name || '';
+  const newSide = finalSide(s, speakerUid).toUpperCase();
+  if(s.twistOutcome === 'switched'){
+    return {
+      en: `${name}, why did you switch to ${newSide}?!`,
+      zh: `${name}，你為什麼跳槽改選 ${newSide} 了？！`,
+      ko: `${name}, 왜 ${newSide}로 바꿨어요?!`
+    };
+  }
+  if(s.twistOutcome === 'all'){
+    return {
+      en: `${name}, we ALL switched! Why was that twist so strong?`,
+      zh: `${name}，大家全部跳槽了！為什麼這條件這麼殺？`,
+      ko: `${name}, 다들 바꿨네요! 이 반전 조건이 왜 그렇게 셌어요?`
+    };
+  }
+  return {
+    en: `${name}, you didn't change! What would make you switch?`,
+    zh: `${name}，你完全沒動搖！要發生什麼事你才會改選？`,
+    ko: `${name}, 전혀 안 흔들렸네요! 어떤 조건이면 바꿀 거예요?`
+  };
 }
 
 /* ===== 本地暫存（投票前選擇、已關閉的通知、抽屜狀態） ===== */
@@ -951,6 +1158,18 @@ function renderBursts(){
 }
 
 /* ===== 動作處理 ===== */
+function enterReveal(r = curRoom){
+  const s = S(r);
+  if(s.phase !== 'vote') return;
+  const q = buildTalkQueue(s, TOPICS[s.q]);
+  upd({ phase: 'reveal', talkQueue: q, turnIdx: 0, askVar: 0, ask: null }, r);
+}
+function enterTwistTalk(r = curRoom){
+  const s = S(r);
+  if(s.phase !== 'twist') return;
+  const { outcome, queue } = buildTwistQueue(s);
+  upd({ phase: 'twist_talk', twistOutcome: outcome, twistQueue: queue, twistIdx: 0, ask: null }, r);
+}
 function checkAutoReveal(r = curRoom){
   const s = S(r);
   if(!s.live || s.phase !== 'vote') return;
@@ -960,11 +1179,23 @@ function checkAutoReveal(r = curRoom){
       const now = S(r);
       if(now.round === s.round && now.phase === 'vote'){
         const onNow = onlinePlayers(now);
-        if(onNow.length > 0 && onNow.every(p => now.votes[p.uid])){
-          upd({ phase: 'reveal' }, r);
-        }
+        if(onNow.length > 0 && onNow.every(p => now.votes[p.uid])) enterReveal(r);
       }
     }, 350);
+  }
+}
+function checkAutoTwistTalk(r = curRoom){
+  const s = S(r);
+  if(!s.live || s.phase !== 'twist') return;
+  const on = onlinePlayers(s).filter(p => s.votes[p.uid]);
+  if(on.length > 0 && on.every(p => s.twists[p.uid])){
+    setTimeout(() => {
+      const now = S(r);
+      if(now.round === s.round && now.phase === 'twist'){
+        const onNow = onlinePlayers(now).filter(p => now.votes[p.uid]);
+        if(onNow.length > 0 && onNow.every(p => now.twists[p.uid])) enterTwistTalk(r);
+      }
+    }, 380);
   }
 }
 
@@ -1002,10 +1233,18 @@ const ACT = {
     const patch = { [`seats/${uid}`]: null, [`votes/${uid}`]: null, [`twists/${uid}`]: null };
     if(s.help?.uid === uid) patch.help = null;
     if(s.ask?.uid === uid) patch.ask = null;
+    if(s.talkQueue.length){
+      const cur = s.talkQueue[s.turnIdx];
+      if(cur && (cur.asker === uid || cur.speaker === uid)) patch.turnIdx = s.turnIdx + 1;
+    }
+    if(s.twistQueue.length){
+      const cur = s.twistQueue[s.twistIdx];
+      if(cur && (cur.asker === uid || cur.speaker === uid)) patch.twistIdx = s.twistIdx + 1;
+    }
     upd(patch, r);
   },
   startGame: () => {
-    upd({ live: true, q: 0, phase: 'vote', round: 1, votes: null, twists: null, done: null, ask: null, help: null, spotSeed: 0 });
+    upd({ live: true, q: 0, phase: 'vote', round: 1, votes: null, twists: null, done: null, ask: null, help: null, talkQueue: null, turnIdx: 0, askVar: 0, twistQueue: null, twistIdx: 0, twistOutcome: '', spotSeed: 0 });
   },
   choose: a => {
     const s = S();
@@ -1023,20 +1262,29 @@ const ACT = {
     if(s.phase !== 'vote' || d.v == null) return;
     upd({ [`votes/${uid}`]: { v: d.v, r: d.r } }).then(() => checkAutoReveal());
   },
-  forceReveal: () => {
+  forceReveal: () => enterReveal(),
+  setAskVar: a => upd({ askVar: +a }),
+  nextTurn: () => {
     const s = S();
-    if(s.phase === 'vote') upd({ phase: 'reveal' });
+    if(s.phase !== 'reveal') return;
+    upd({ turnIdx: s.turnIdx + 1, askVar: 0, ask: null });
   },
   openTwist: () => {
     const s = S();
-    if(s.phase === 'reveal' && TOPICS[s.q].type === 'dilemma'){
-      upd({ phase: 'twist', twists: null, ask: null });
+    if((s.phase === 'reveal' || s.phase === 'twist_talk') && TOPICS[s.q].type === 'dilemma'){
+      upd({ phase: 'twist', twists: null, twistQueue: null, twistIdx: 0, twistOutcome: '', ask: null });
     }
   },
   twistPick: a => {
     const s = S(), uid = myUid();
     if(s.phase !== 'twist') return;
-    upd({ [`twists/${uid}`]: a });
+    upd({ [`twists/${uid}`]: a }).then(() => checkAutoTwistTalk());
+  },
+  forceTwistTalk: () => enterTwistTalk(),
+  nextTwistTurn: () => {
+    const s = S();
+    if(s.phase !== 'twist_talk') return;
+    upd({ twistIdx: s.twistIdx + 1, ask: null });
   },
   shuffleSpot: () => {
     const s = S();
@@ -1058,13 +1306,13 @@ const ACT = {
       upd({ ...donePatch, phase: 'finish', ask: null });
       return;
     }
-    upd({ ...donePatch, q: nextQ, phase: 'vote', round: s.round + 1, votes: null, twists: null, ask: null, spotSeed: 0 });
+    upd({ ...donePatch, q: nextQ, phase: 'vote', round: s.round + 1, votes: null, twists: null, talkQueue: null, turnIdx: 0, askVar: 0, twistQueue: null, twistIdx: 0, twistOutcome: '', ask: null, spotSeed: 0 });
   },
   jumpTopic: a => {
     const idx = +a, s = S();
     if(!TOPICS[idx]) return;
     setSheet(null);
-    upd({ live: true, q: idx, phase: 'vote', round: s.round + 1, votes: null, twists: null, ask: null, spotSeed: 0 });
+    upd({ live: true, q: idx, phase: 'vote', round: s.round + 1, votes: null, twists: null, talkQueue: null, turnIdx: 0, askVar: 0, twistQueue: null, twistIdx: 0, twistOutcome: '', ask: null, spotSeed: 0 });
   },
   quickAsk: a => {
     const s = S(), uid = myUid(), me = s.seats[uid];
@@ -1165,7 +1413,7 @@ const ACT = {
       testPanes.forEach((p, idx) => {
         if(!s.twists[p.uid]) patch[`twists/${p.uid}`] = idx % 2 === 0 ? 'switch' : 'stay';
       });
-      upd(patch);
+      upd(patch).then(() => checkAutoTwistTalk());
     }
   },
   /* 教師登入與控制 */
@@ -1466,31 +1714,8 @@ function personalSentence(s, topic, uid){
   };
 }
 
-function viewRevealOrTwist(s, topic){
-  const uid = myUid();
+function renderScoreboard(s, topic, showSwitch = false){
   const ps = players(s);
-  const captain = roundCaptain(s);
-  const isCap = captain && captain.uid === uid;
-  const isTwist = s.phase === 'twist';
-
-  /* 1. 翻轉卡區塊（僅在 dilemma + twist 階段置頂出現） */
-  let twistBlock = '';
-  if(isTwist && topic.twist){
-    const orig = s.votes[uid]?.v;
-    const other = orig === 'a' ? 'B' : 'A';
-    const myTw = s.twists[uid];
-    twistBlock = `<div class="twist-box">
-      <span class="twist-badge">⚡ PLOT TWIST · ${UI('條件翻轉！你會變嗎？','반전 카드! 생각이 바뀌나요?','Will you change?')}</span>
-      ${BI(topic.twist.en, topic.twist.zh, topic.twist.ko, 'en-main')}
-      ${orig ? `<div class="twist-btns">
-        <button class="twist-btn stay ${myTw==='stay'?'sel':''}" data-act="twistPick" data-a="stay">✊ ${BTN_TXT(`Stay (${orig.toUpperCase()})`, `不變（留在 ${orig.toUpperCase()}）`, `그대로 (${orig.toUpperCase()})`)}</button>
-        <button class="twist-btn ${myTw==='switch'?'sel':''}" data-act="twistPick" data-a="switch">🔄 ${BTN_TXT(`Switch to ${other}!`, `跳槽改選 ${other}！`, `${other}로 바꿀래요!`)}</button>
-      </div>` : ''}
-    </div>`;
-  }
-
-  /* 2. 視覺開牌結果 */
-  let resultVisual = '';
   if(topic.type === 'scale'){
     const cols = [1,2,3,4,5].map(n => {
       const who = ps.filter(p => s.votes[p.uid]?.v === n);
@@ -1503,123 +1728,307 @@ function viewRevealOrTwist(s, topic){
       const arr = ps.filter(p => p.side === side && s.votes[p.uid]).map(p => s.votes[p.uid].v);
       return arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1) : '—';
     };
-    resultVisual = `<div class="chart5">${cols}</div>
-      <div class="scale-ends"><span>1 · ${UI(topic.left.zh, topic.left.ko, topic.left.en)}</span><span>5 · ${UI(topic.right.zh, topic.right.ko, topic.right.en)}</span></div>
+    return `<div class="chart5">${cols}</div>
+      <div class="scale-ends"><div>1 · ${UI(topic.left.zh, topic.left.ko, topic.left.en)}</div><div>5 · ${UI(topic.right.zh, topic.right.ko, topic.right.en)}</div></div>
       <div class="avg-bar">
         <span class="avg-pill tw">🇹🇼 ${UI('台灣平均','대만 평균','TW avg')}: ${avgOf('tw')}</span>
         <span class="avg-pill kr">🇰🇷 ${UI('韓國平均','한국 평균','KR avg')}: ${avgOf('kr')}</span>
       </div>`;
-  } else {
-    const listA = ps.filter(p => finalSide(s, p.uid) === 'a');
-    const listB = ps.filter(p => finalSide(s, p.uid) === 'b');
-    const total = listA.length + listB.length || 1;
-    const pctA = Math.round(listA.length / total * 100);
-    const personCard = p => {
-      const v = s.votes[p.uid];
-      const r = v && topic.reasons[v.r];
-      const switched = isTwist && s.twists[p.uid] === 'switch';
-      return `<div class="res-person">
-        <b>${FLAG(p.side)} ${esc(p.name)}${switched ? `<span class="switch-badge">🔄 ${UI('跳槽！','변경!','Switched!')}</span>` : ''}</b>
-        ${r ? `<small>“${esc(r[0])}”</small>` : ''}
-      </div>`;
-    };
-    resultVisual = `<div class="split-bar"><div class="split-a" style="width:${pctA}%"></div><div class="split-b" style="width:${100-pctA}%"></div></div>
-      <div class="ab-res">
-        <div class="res-col a">
-          <div class="res-head"><span>A · ${esc(topic.a.en)}</span><span>${listA.length}</span></div>
-          <small style="color:#475569;margin-top:-4px">${UI(topic.a.zh, topic.a.ko, '')}</small>
-          ${listA.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
-        </div>
-        <div class="res-col b">
-          <div class="res-head"><span>B · ${esc(topic.b.en)}</span><span>${listB.length}</span></div>
-          <small style="color:#475569;margin-top:-4px">${UI(topic.b.zh, topic.b.ko, '')}</small>
-          ${listB.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
-        </div>
-      </div>`;
   }
-
-  /* 3. 自動反差焦點 */
-  let spotHtml = '';
-  const switchers = isTwist ? ps.filter(p => s.twists[p.uid] === 'switch') : [];
-  if(isTwist && switchers.length){
-    spotHtml = `<div class="spotlight" style="background:#fff7ed;border-color:#fdba74">
-      <div><b>🔄 ${UI('有人跳槽了！問他為什麼改選：','생각이 바뀐 사람! 이유를 물어봐요:','Someone switched! Ask why:')}</b><div style="margin-top:3px">${switchers.map(p=>`${FLAG(p.side)} ${esc(p.name)}`).join('、')}</div></div>
+  const listA = ps.filter(p => finalSide(s, p.uid) === 'a');
+  const listB = ps.filter(p => finalSide(s, p.uid) === 'b');
+  const total = listA.length + listB.length || 1;
+  const pctA = Math.round(listA.length / total * 100);
+  const personCard = p => {
+    const v = s.votes[p.uid];
+    const r = v && topic.reasons[v.r];
+    const switched = showSwitch && s.twists[p.uid] === 'switch';
+    return `<div class="res-person">
+      <b>${FLAG(p.side)} ${esc(p.name)}${switched ? `<span class="switch-badge">🔄 ${UI('跳槽！','변경!','Switched!')}</span>` : ''}</b>
+      ${r ? `<small>“${esc(r[0])}”</small>` : ''}
     </div>`;
-  } else {
-    const spot = computeSpotlight(s, topic);
-    if(spot && spot.sameAll){
-      spotHtml = `<div class="spotlight" style="background:#f0fdf4;border-color:#86efac">
-        <b>🎉 ${UI('台韓超有默契！全部人都選了同一邊！','대만×한국 찰떡궁합! 모두 같은 선택!','Everyone chose the same side!')}</b>
-      </div>`;
-    } else if(Array.isArray(spot)){
-      const [a, b] = spot;
-      const va = topic.type==='scale' ? s.votes[a.uid].v : finalSide(s, a.uid).toUpperCase();
-      const vb = topic.type==='scale' ? s.votes[b.uid].v : finalSide(s, b.uid).toUpperCase();
-      spotHtml = `<div class="spotlight">
-        <div>
-          <div style="font-size:12px;color:var(--muted);font-weight:800">🎯 ${UI('不知道先問誰？先聽這兩位說 1 句！','누구부터 말할지 고민되면 이 두 분부터!','Start with these two (1 sentence each!):')}</div>
-          <b>${FLAG(a.side)} ${esc(a.name)} (${va})　↔　${FLAG(b.side)} ${esc(b.name)} (${vb})</b>
-        </div>
-        <button class="pill" data-act="shuffleSpot">🎲 ${UI('換人','바꾸기','Shuffle')}</button>
-      </div>`;
-    }
-  }
+  };
+  return `<div class="split-bar"><div class="split-a" style="width:${pctA}%"></div><div class="split-b" style="width:${100-pctA}%"></div></div>
+    <div class="ab-res">
+      <div class="res-col a">
+        <div class="res-head"><span>A · ${esc(topic.a.en)}</span><span>${listA.length}</span></div>
+        <small style="color:#475569;margin-top:-4px">${UI(topic.a.zh, topic.a.ko, '')}</small>
+        ${listA.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
+      </div>
+      <div class="res-col b">
+        <div class="res-head"><span>B · ${esc(topic.b.en)}</span><span>${listB.length}</span></div>
+        <small style="color:#475569;margin-top:-4px">${UI(topic.b.zh, topic.b.ko, '')}</small>
+        ${listB.map(personCard).join('') || `<span style="font-size:13px;color:var(--muted)">—</span>`}
+      </div>
+    </div>`;
+}
 
-  /* 4. 個人一句話小抄 */
-  const line = personalSentence(s, topic, uid);
-  const sayHtml = line ? `<div class="say-box">
-    <div class="say-label">🗣️ ${UI('輪到你時，照唸這 1 句就好！','내 차례가 오면 이 한 문장만 읽어요!','Your 1-sentence line:')}</div>
-    <div class="say-line">${esc(line.en)}</div>
-    <div style="font-size:13px;opacity:.85;margin-top:2px">${UI(line.zh, line.ko, '')}</div>
-  </div>` : '';
-
-  /* 5. 萬用追問 4 鍵 + 反應貼圖 */
-  const toolsHtml = `<div class="tools-card">
-    <div class="tool-row">
-      <span style="font-size:12px;font-weight:800;color:var(--muted)">${UI('按貼圖互動','반응 보내기','React')}:</span>
-      ${REACTS.map(r => `<button class="react-btn" data-act="react" data-a="${r.id}">${r.emoji} ${r.en}</button>`).join('')}
-    </div>
-    <div class="tool-row">
-      <span style="font-size:12px;font-weight:800;color:var(--muted)">${UI('不知道問什麼？點一句放大給大家看','질문 카드 (누르면 모두에게 보여요)','Tap to ask everyone')}:</span>
-      ${QUICK_ASKS.map(q => `<button class="ask-btn" data-act="quickAsk" data-a="${q.id}">💬 ${esc(q.en)} <span style="opacity:.7;font-weight:600">· ${UI(q.zh, q.ko, '')}</span></button>`).join('')}
-    </div>
+function reactStrip(){
+  return `<div class="tool-row" style="justify-content:center">
+    ${REACTS.map(r => `<button class="react-btn" data-act="react" data-a="${r.id}">${r.emoji} ${r.en}</button>`).join('')}
   </div>`;
+}
 
-  /* 6. 底部唯一主按鈕（清楚分出本題隊長＋不卡死的代按） */
-  const wantTwist = topic.type === 'dilemma' && !isTwist;
-  const nextAct = wantTwist ? 'openTwist' : 'nextTopic';
-  const nextCls = wantTwist ? 'twist' : 'next';
-  const nextLabel = wantTwist
+/* ===== 階段 2：開牌＋輪流傳麥克風（誰問、問誰、問什麼、誰答 一目了然） ===== */
+function viewReveal(s, topic){
+  const uid = myUid();
+  const queue = s.talkQueue;
+  const idx = s.turnIdx;
+  const cur = queue[idx] || null;
+  const allDone = !cur;
+  const wantTwist = topic.type === 'dilemma';
+  const nextStageAct = wantTwist ? 'openTwist' : 'nextTopic';
+  const nextStageCls = wantTwist ? 'twist' : 'next';
+  const nextStageLabel = wantTwist
     ? `⚡ ${UI('打開翻轉條件！ Open Twist!','반전 카드 열기! Open Twist!','Open Plot Twist!')}`
     : `${UI('下一題 ▶ Next Topic','다음 주제 ▶ Next Topic','Next Topic ▶')}`;
 
-  const dockMain = isCap
-    ? `<button class="big-go ${nextCls}" data-act="${nextAct}">${nextLabel}</button>`
-    : `<button class="big-go waiting" data-act="${nextAct}" style="opacity:.85">${nextLabel}</button>`;
+  let turnBox = '';
+  let dockMain = '';
+  let dockLeft = '';
+  let dockRight = '';
 
-  const capInfo = captain
-    ? `👑 ${UI(`本題小隊長：${FLAG(captain.side)} ${esc(captain.name)}`,`이번 라운드 리더: ${FLAG(captain.side)} ${esc(captain.name)}`,`Round leader: ${FLAG(captain.side)} ${esc(captain.name)}`)}`
-    : '';
+  if(!allDone){
+    const asker = s.seats[cur.asker];
+    const speaker = s.seats[cur.speaker];
+    const isAsker = cur.asker === uid;
+    const isSpeaker = cur.speaker === uid;
+    const qData = turnQuestion(s, topic, cur.speaker, s.askVar);
+    const line = personalSentence(s, topic, cur.speaker);
+    const swapLabels = [
+      UI('為什麼？','왜요?','Why?'),
+      UI('常見嗎？','흔해요?','Common?'),
+      UI('舉例子','예시','Example'),
+      UI('朋友呢？','친구도?','Friends?')
+    ];
+    const queueStrip = `<div class="queue-strip">
+      ${queue.map((t, i) => {
+        const sp = s.seats[t.speaker];
+        const cls = i < idx ? 'done' : i === idx ? 'now' : '';
+        return `<span class="q-dot ${cls}">${i < idx ? '✓ ' : i === idx ? '🎤 ' : ''}${esc(sp?.name || '')}</span>`;
+      }).join('')}
+    </div>`;
+
+    if(isAsker){
+      turnBox = `<div class="turn-box is-asker">
+        <div class="turn-head">
+          <span class="role-badge">🎤 ${UI('換你發問！','질문할 차례!','YOUR TURN TO ASK!')}</span>
+          <span class="turn-progress">${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-who">${UI(`大聲唸這句問 ${FLAG(speaker?.side)} ${esc(speaker?.name)}：`,`${FLAG(speaker?.side)} ${esc(speaker?.name)}에게 이 문장을 읽어주세요:`,`Ask ${FLAG(speaker?.side)} ${esc(speaker?.name)} out loud:`)}</div>
+          <div class="q-en">${esc(qData.cur.en)}</div>
+          <div class="q-sub">${UI(qData.cur.zh, qData.cur.ko, '')}</div>
+        </div>
+        <div class="swap-row">
+          <span style="font-size:12px;font-weight:800;color:#9a3412;align-self:center">${UI('換問別句：','질문 바꾸기:','Switch Q:')}</span>
+          ${swapLabels.map((lb, k) => `<button class="swap-btn ${s.askVar===k?'on':''}" data-act="setAskVar" data-a="${k}">${lb}</button>`).join('')}
+        </div>
+        ${queueStrip}
+      </div>`;
+      dockMain = `<button class="big-go waiting" data-act="nextTurn">🎤 ${UI(`問完等 ${esc(speaker?.name)} 說完（或點我換下一位）`,`${esc(speaker?.name)} 대답 후 다음으로 (눌러서 넘기기)`,`Waiting for ${esc(speaker?.name)} (or tap next)`)}</button>`;
+    } else if(isSpeaker){
+      turnBox = `<div class="turn-box is-speaker">
+        <div class="turn-head">
+          <span class="role-badge">🗣️ ${UI('換你回答！','대답할 차례!','YOUR TURN TO ANSWER!')}</span>
+          <span class="turn-progress">${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-who">${FLAG(asker?.side)} ${esc(asker?.name)} ${UI('正在問你：','의 질문:','asks you:')}</div>
+          <div class="q-en">${esc(qData.cur.en)}</div>
+          <div class="q-sub">${UI(qData.cur.zh, qData.cur.ko, '')}</div>
+        </div>
+        ${line ? `<div class="reply-card" style="background:#fef9c3">
+          <div style="font-size:12px;font-weight:800;color:#854d0e;margin-bottom:2px">✨ ${UI('照唸這 1 句就過關！','이 한 문장만 읽으면 끝!','Read this 1 sentence:')}</div>
+          <b>${esc(line.en)}</b>
+          <small>${UI(line.zh, line.ko, '')}</small>
+        </div>` : ''}
+        ${queueStrip}
+      </div>`;
+      dockMain = `<button class="big-go ready" data-act="nextTurn">✓ ${UI('我說完了！換下一位 ▶','말했어요! 다음 사람 ▶','Done! Next person ▶')}</button>`;
+    } else {
+      turnBox = `<div class="turn-box is-listen">
+        <div class="turn-head">
+          <span class="role-badge">👂 ${UI(`聽 ${FLAG(asker?.side)} ${esc(asker?.name)} 問 ${FLAG(speaker?.side)} ${esc(speaker?.name)}`,`${FLAG(asker?.side)} ${esc(asker?.name)} → ${FLAG(speaker?.side)} ${esc(speaker?.name)} 듣기`,`Listen: ${esc(asker?.name)} → ${esc(speaker?.name)}`)}</span>
+          <span class="turn-progress">${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-en">${esc(qData.cur.en)}</div>
+          <div class="q-sub">${UI(qData.cur.zh, qData.cur.ko, '')}</div>
+        </div>
+        ${reactStrip()}
+        ${queueStrip}
+      </div>`;
+      dockMain = `<button class="big-go waiting" disabled>👂 ${UI(`輪流說 1 句中 (${idx+1}/${queue.length}) · 等 ${esc(speaker?.name)} 說完`,`돌아가며 말하는 중 (${idx+1}/${queue.length})`,`Listening (${idx+1}/${queue.length}) · ${esc(speaker?.name)}`)}</button>`;
+    }
+    dockLeft = `<button class="link-btn" data-act="nextTurn">${UI('跳下一位 →','다음 사람으로 →','Skip turn →')}</button>`;
+    dockRight = `<button class="link-btn" data-act="${nextStageAct}">${wantTwist ? '⚡ '+UI('直接翻轉 →','바로 반전 →','Skip to Twist →') : UI('直接下一題 →','바로 다음 주제 →','Next topic →')}</button>`;
+  } else {
+    turnBox = `<div class="turn-box is-done">
+      <div style="font-size:32px">🎉</div>
+      <div style="font-size:18px;font-weight:800">${UI('大家都說過一輪啦！','모두 한 바퀴 다 말했어요!','Everyone spoke!')}</div>
+      <div style="font-size:13px;color:#166534;font-weight:700">${wantTwist
+        ? UI('接下來準備看這題的「⚡ 翻轉條件」，看看誰會跳槽！','이제 반전 카드를 열어서 누가 생각을 바꾸는지 볼까요!','Ready for the Plot Twist? Let’s see who switches!')
+        : UI('聊得超棒！按下面就能進下一題囉！','아주 좋아요! 아래 버튼으로 다음 주제로 가요!','Awesome talk! Tap below for the next topic!')}</div>
+      ${reactStrip()}
+    </div>`;
+    dockMain = `<button class="big-go ${nextStageCls}" data-act="${nextStageAct}">${nextStageLabel}</button>`;
+    dockLeft = `<span>${UI('誰按都可以繼續','누구나 눌러도 돼요','Anyone can continue')}</span>`;
+    dockRight = `<button class="link-btn" data-act="openTopics">📋 ${UI('選別題','주제 목록','All topics')}</button>`;
+  }
 
   return `<div class="stage">
-    ${twistBlock}
     <div class="card">
       <div class="topic-meta">
         <span class="cat-tag">${UI(topic.act, topic.actKo, topic.actEn)}</span>
-        <span class="mode-tag">${isTwist ? '⚡ Twist Live' : '👀 Revealed'}</span>
+        <span class="mode-tag">👀 ${UI('開牌結果','결과 공개','Revealed')}</span>
       </div>
       ${BI(topic.en, topic.zh, topic.ko)}
-      ${resultVisual}
+      ${renderScoreboard(s, topic, false)}
     </div>
-    ${spotHtml}
-    ${sayHtml}
-    ${toolsHtml}
+    ${turnBox}
+  </div>
+  <div class="dock">
+    ${dockMain}
+    <div class="dock-sub">${dockLeft}${dockRight}</div>
+  </div>`;
+}
+
+/* ===== 階段 3A：翻轉卡投票（Stay or Switch?） ===== */
+function viewTwist(s, topic){
+  const uid = myUid();
+  const orig = s.votes[uid]?.v;
+  const other = orig === 'a' ? 'B' : 'A';
+  const myTw = s.twists[uid];
+  const voters = onlinePlayers(s).filter(p => s.votes[p.uid]);
+  const doneN = voters.filter(p => s.twists[p.uid]).length;
+
+  return `<div class="stage">
+    <div class="twist-box">
+      <span class="twist-badge">⚡ PLOT TWIST · ${UI('條件翻轉！你會跳槽嗎？','반전 카드! 생각이 바뀌나요?','Will you switch?')}</span>
+      ${BI(topic.twist.en, topic.twist.zh, topic.twist.ko, 'en-main')}
+      ${orig ? `<div class="twist-btns">
+        <button class="twist-btn stay ${myTw==='stay'?'sel':''}" data-act="twistPick" data-a="stay">✊ ${BTN_TXT(`Stay (${orig.toUpperCase()})`, `堅持不變（留在 ${orig.toUpperCase()}）`, `그대로 (${orig.toUpperCase()})`)}</button>
+        <button class="twist-btn ${myTw==='switch'?'sel':''}" data-act="twistPick" data-a="switch">🔄 ${BTN_TXT(`Switch to ${other}!`, `馬上跳槽改選 ${other}！`, `${other}로 바꿀래요!`)}</button>
+      </div>` : `<p style="margin-top:10px;font-size:14px">${UI('這題你剛沒投票，看大家會不會跳槽！','이번엔 구경해요! 누가 바꿀까요?','Watch who switches!')}</p>`}
+    </div>
+    <div class="p-list" style="justify-content:center">
+      ${voters.map(p => `<span class="p-chip ${p.side}" style="font-size:12px">${FLAG(p.side)} ${esc(p.name)} ${s.twists[p.uid] ? '✓' : '…'}</span>`).join('')}
+    </div>
+  </div>
+  <div class="dock">
+    ${myTw
+      ? `<button class="big-go waiting" disabled>✓ ${UI(`已選好！等大家決定 (${doneN}/${voters.length})`,`선택 완료! 기다리는 중 (${doneN}/${voters.length})`,`Picked! Waiting (${doneN}/${voters.length})`)}</button>`
+      : `<button class="big-go twist" disabled>⚡ ${UI('點上面決定：堅持不變 or 跳槽！','위에서 선택: 그대로 vs 바꾸기!','Tap Stay or Switch above!')}</button>`}
+    <div class="dock-sub">
+      <span>${UI('大家都選完後，會揭曉誰跳槽並追問他！','모두 고르면 누가 바꿨는지 공개돼요!','Reveals switchers automatically')}</span>
+      ${doneN > 0 ? `<button class="link-btn" data-act="forceTwistTalk">⚡ ${UI('立刻看誰跳槽 →','바로 결과 보기 →','See results →')}</button>` : ''}
+    </div>
+  </div>`;
+}
+
+/* ===== 階段 3B：翻轉後戲（揪出跳槽者大拷問 / 考驗鐵齒派！） ===== */
+function viewTwistTalk(s, topic){
+  const uid = myUid();
+  const ps = players(s);
+  const switchers = ps.filter(p => s.twists[p.uid] === 'switch');
+  const queue = s.twistQueue;
+  const idx = s.twistIdx;
+  const cur = queue[idx] || null;
+  const allDone = !cur;
+
+  let headline = '';
+  if(s.twistOutcome === 'switched'){
+    headline = `🔄 ${UI(`翻轉成功！${switchers.length} 人跳槽了：${switchers.map(p=>p.name).join('、')}`,`반전 성공! ${switchers.length}명이 바꿨어요: ${switchers.map(p=>p.name).join(', ')}`,`Plot Twist hit! ${switchers.length} switched!`)}`;
+  } else if(s.twistOutcome === 'all'){
+    headline = `🌊 ${UI('全員大翻盤！每個人都跳槽了！','전원 대반전! 모두 생각을 바꿨어요!','Total flip! Everyone switched!')}`;
+  } else {
+    headline = `🪨 ${UI('超級堅定！沒有半個人動搖！','철벽 방어! 아무도 안 바꿨어요!','Rock solid! Nobody switched!')}`;
+  }
+
+  let turnBox = '';
+  let dockMain = '';
+  let dockLeft = '';
+
+  if(!allDone){
+    const asker = s.seats[cur.asker];
+    const speaker = s.seats[cur.speaker];
+    const isAsker = cur.asker === uid;
+    const isSpeaker = cur.speaker === uid;
+    const qObj = twistQuestion(s, cur.speaker);
+    const replies = s.twistOutcome === 'none' ? NO_SWITCH_REPLIES : (topic.twistReplies || NO_SWITCH_REPLIES);
+
+    if(isAsker){
+      turnBox = `<div class="turn-box is-asker">
+        <div class="turn-head">
+          <span class="role-badge">🎤 ${UI('換你追問！','추궁할 차례!','YOUR TURN TO ASK!')}</span>
+          <span class="turn-progress">⚡ ${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-who">${UI(`問 ${FLAG(speaker?.side)} ${esc(speaker?.name)}：`,`${FLAG(speaker?.side)} ${esc(speaker?.name)}에게 물어봐요:`,`Ask ${FLAG(speaker?.side)} ${esc(speaker?.name)}:`)}</div>
+          <div class="q-en">${esc(qObj.en)}</div>
+          <div class="q-sub">${UI(qObj.zh, qObj.ko, '')}</div>
+        </div>
+      </div>`;
+      dockMain = `<button class="big-go waiting" data-act="nextTwistTurn">🎤 ${UI(`等 ${esc(speaker?.name)} 解釋完（或點我繼續）`,`${esc(speaker?.name)} 대답 후 다음으로`,`Waiting for ${esc(speaker?.name)} (or tap next)`)}</button>`;
+    } else if(isSpeaker){
+      turnBox = `<div class="turn-box is-speaker">
+        <div class="turn-head">
+          <span class="role-badge">🔥 ${UI(s.twistOutcome==='none'?'鐵齒代表！換你回答':'跳槽熱座！換你解釋', s.twistOutcome==='none'?'안 바꾼 대표! 대답할 차례':'바꾼 사람! 이유를 말해줘요', 'HOT SEAT! YOUR TURN!')}</span>
+          <span class="turn-progress">⚡ ${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-who">${FLAG(asker?.side)} ${esc(asker?.name)} ${UI('問你：','의 질문:','asks you:')}</div>
+          <div class="q-en">${esc(qObj.en)}</div>
+          <div class="q-sub">${UI(qObj.zh, qObj.ko, '')}</div>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#0369a1">💡 ${UI('挑 1 句最像你的直接唸出來（或自己講）：','가장 비슷한 한 문장을 골라 읽어봐요:','Pick 1 funny line to read out loud:')}</div>
+        <div class="reply-list">
+          ${replies.map(r => `<div class="reply-card"><b>“${esc(r[0])}”</b><small>${UI(r[1], r[2], '')}</small></div>`).join('')}
+        </div>
+      </div>`;
+      dockMain = `<button class="big-go ready" data-act="nextTwistTurn">✓ ${UI('我解釋完了！ ▶','대답 끝! ▶','Done answering! ▶')}</button>`;
+    } else {
+      turnBox = `<div class="turn-box is-listen">
+        <div class="turn-head">
+          <span class="role-badge">👂 ${UI(`聽 ${esc(asker?.name)} 拷問 ${esc(speaker?.name)}`,`${esc(asker?.name)} → ${esc(speaker?.name)} 듣기`,`Listen: ${esc(asker?.name)} → ${esc(speaker?.name)}`)}</span>
+          <span class="turn-progress">⚡ ${idx + 1} / ${queue.length}</span>
+        </div>
+        <div class="turn-q">
+          <div class="q-en">${esc(qObj.en)}</div>
+          <div class="q-sub">${UI(qObj.zh, qObj.ko, '')}</div>
+        </div>
+        ${reactStrip()}
+      </div>`;
+      dockMain = `<button class="big-go waiting" disabled>👂 ${UI(`聽 ${esc(speaker?.name)} 解釋中 (${idx+1}/${queue.length})`,`${esc(speaker?.name)} 대답 듣는 중 (${idx+1}/${queue.length})`,`Listening to ${esc(speaker?.name)}`)}</button>`;
+    }
+    dockLeft = `<button class="link-btn" data-act="nextTwistTurn">${UI('跳過這棒 →','넘기기 →','Skip →')}</button>`;
+  } else {
+    turnBox = `<div class="turn-box is-done">
+      <div style="font-size:30px">🎬</div>
+      <div style="font-size:18px;font-weight:800">${UI('這題翻轉對決完成！','이번 반전 토크 완료!','Twist round complete!')}</div>
+      ${reactStrip()}
+    </div>`;
+    dockMain = `<button class="big-go next" data-act="nextTopic">${UI('下一題 ▶ Next Topic','다음 주제 ▶ Next Topic','Next Topic ▶')}</button>`;
+    dockLeft = `<span>${UI('按上面按鈕進入下一題','위 버튼으로 다음 주제로!','Tap above for next topic')}</span>`;
+  }
+
+  return `<div class="stage">
+    <div class="outcome-bar">${headline}</div>
+    ${turnBox}
+    <div class="card">
+      <div class="topic-meta">
+        <span class="cat-tag">⚡ ${UI('翻轉後的新結果','반전 후 결과','After the Twist')}</span>
+      </div>
+      <p style="font-size:14px;font-weight:800;color:#9a3412;margin-bottom:6px">⚡ ${esc(topic.twist.en)} · ${UI(topic.twist.zh, topic.twist.ko, '')}</p>
+      ${renderScoreboard(s, topic, true)}
+    </div>
   </div>
   <div class="dock">
     ${dockMain}
     <div class="dock-sub">
-      <span>${capInfo}${isCap ? ' ('+UI('輪到你按！','내가 누를 차례!','Your turn!')+')' : ''}</span>
-      <button class="link-btn" data-act="openTopics">📋 ${UI('選別題','주제 목록','All topics')}</button>
+      ${dockLeft}
+      <button class="link-btn" data-act="nextTopic">${UI('直接下一題 →','바로 다음 주제 →','Next topic →')}</button>
     </div>
   </div>`;
 }
@@ -1686,7 +2095,9 @@ function viewRoom(){
   if(!s.live) body = viewLobby(s);
   else if(s.phase === 'finish') body = viewFinish(s);
   else if(s.phase === 'vote') body = viewVote(s, topic);
-  else body = viewRevealOrTwist(s, topic);
+  else if(s.phase === 'twist') body = viewTwist(s, topic);
+  else if(s.phase === 'twist_talk') body = viewTwistTalk(s, topic);
+  else body = viewReveal(s, topic);
 
   /* 彈出抽屜（僅在點擊頂部 🆘 或 題目進度 時才出現） */
   let sheet = '';
@@ -1776,7 +2187,7 @@ function viewTeacher(){
   const twCount = ps.filter(p => p.side === 'tw').length;
   const krCount = ps.filter(p => p.side === 'kr').length;
   const base = location.origin + location.pathname;
-  const phaseName = !s.live ? '等待開始' : s.phase === 'finish' ? '全部完成' : `第 ${s.q+1} 題 · ${s.phase==='vote'?'投票中':s.phase==='twist'?'翻轉中':'開牌聊天中'}`;
+  const phaseName = !s.live ? '等待開始' : s.phase === 'finish' ? '全部完成' : `第 ${s.q+1} 題 · ${s.phase==='vote'?'投票中':s.phase==='twist'?'翻轉投票中':s.phase==='twist_talk'?'翻轉拷問中':'輪流發言中'}`;
 
   let jsonSheet = '';
   if(getSheet() === 'json'){
